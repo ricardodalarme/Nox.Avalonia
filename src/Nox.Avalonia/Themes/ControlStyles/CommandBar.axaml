@@ -54,6 +54,7 @@
         <Style Selector="^:disabled /template/ Border#PART_Border">
             <Setter Property="Background" Value="{DynamicResource Button.Disabled.Background}" />
             <Setter Property="BorderBrush" Value="{DynamicResource Button.Disabled.Border}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Button.Disabled.Foreground}" />
         </Style>
 
         <!--  LabelPosition = Right  -->
@@ -132,6 +133,7 @@
         <Style Selector="^:disabled /template/ Border#PART_Border">
             <Setter Property="Background" Value="{DynamicResource Button.Disabled.Background}" />
             <Setter Property="BorderBrush" Value="{DynamicResource Button.Disabled.Border}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Button.Disabled.Foreground}" />
         </Style>
 
         <!--  Checked State  -->

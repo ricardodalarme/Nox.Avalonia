@@ -38,6 +38,7 @@
         <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource Button.Disabled.Background}" />
             <Setter Property="BorderBrush" Value="{DynamicResource Button.Disabled.Border}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Button.Disabled.Foreground}" />
         </Style>
         <Style Selector="^:checked /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource ToggleButton.IsChecked.Background}" />
@@ -92,6 +93,7 @@
         <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource Button.Disabled.Background}" />
             <Setter Property="BorderBrush" Value="{DynamicResource Button.Disabled.Border}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Button.Disabled.Foreground}" />
         </Style>
         <Style Selector="^[IsChecked=True][IsPressed=true] /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource ToggleButton.Pressed.IsChecked.Background}" />

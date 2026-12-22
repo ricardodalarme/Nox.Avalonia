@@ -34,6 +34,7 @@
         <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="Background" Value="{DynamicResource Button.Disabled.Background}" />
             <Setter Property="BorderBrush" Value="{DynamicResource Button.Disabled.Border}" />
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Button.Disabled.Foreground}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>

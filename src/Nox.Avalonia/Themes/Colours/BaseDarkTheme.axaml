@@ -231,8 +231,8 @@
     <SolidColorBrush x:Key="Button.MouseOver.Border" Color="{StaticResource ABrush.Tone5.Border.MouseOver.Color}" />
     <SolidColorBrush x:Key="Button.Pressed.Background" Color="{StaticResource ABrush.Tone5.Background.MouseDown.Color}" />
     <SolidColorBrush x:Key="Button.Pressed.Border" Color="{StaticResource ABrush.Tone5.Border.MouseDown.Color}" />
-    <SolidColorBrush x:Key="Button.Disabled.Background" Color="{StaticResource ABrush.Tone5.Background.Disabled.Color}" />
-    <SolidColorBrush x:Key="Button.Disabled.Border" Color="{StaticResource ABrush.Tone5.Border.Disabled.Color}" />
+    <SolidColorBrush x:Key="Button.Disabled.Background" Color="{StaticResource ABrush.Tone4.Background.Static.Color}" />
+    <SolidColorBrush x:Key="Button.Disabled.Border" Color="{StaticResource ABrush.Tone5.Background.Static.Color}" />
     <SolidColorBrush x:Key="Button.Static.Foreground" Color="{StaticResource ABrush.Foreground.Static.Color}" />
     <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="{StaticResource ABrush.Foreground.Disabled.Color}" />
     <SolidColorBrush x:Key="Button.Defaulted.Background" Color="{StaticResource ABrush.ColourfulGlyph.Static.Color}" />
