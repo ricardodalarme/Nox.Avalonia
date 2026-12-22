@@ -10,7 +10,7 @@
                 <LayoutTransformControl LayoutTransform="{TemplateBinding Transform}">
                     <Panel>
                         <Border x:Name="PART_TransparencyFallback" IsHitTestVisible="False" />
-                        <VisualLayerManager>
+                        <VisualLayerManager x:Name="PART_VisualLayerManager">
                             <ContentPresenter
                                 x:Name="PART_ContentPresenter"
                                 Padding="{TemplateBinding Padding}"

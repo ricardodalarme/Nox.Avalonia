@@ -8,7 +8,7 @@
             <ControlTemplate>
                 <Panel>
                     <Border IsHitTestVisible="False" />
-                    <VisualLayerManager>
+                    <VisualLayerManager x:Name="PART_VisualLayerManager">
                         <ContentPresenter
                             x:Name="PART_ContentPresenter"
                             HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
