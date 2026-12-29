@@ -1,0 +1,77 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type ToggleSwitch}" TargetType="ToggleSwitch">
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="Auto,Auto" RowDefinitions="Auto,*" Background="Transparent">
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Grid.ColumnSpan="2"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    <Border Name="track"
+                            Grid.Row="1"
+                            VerticalAlignment="Center"
+                            Width="{DynamicResource NoxSwitchWidth}"
+                            Height="{DynamicResource NoxCheckSize}"
+                            Background="{DynamicResource NoxFieldBrush}"
+                            BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                            BorderThickness="{DynamicResource NoxBorderThickness}" />
+                    <!-- as wide as the knob travels: half the track -->
+                    <Canvas Name="PART_SwitchKnob"
+                            Grid.Row="1"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            Width="{DynamicResource NoxCheckSize}"
+                            Height="{DynamicResource NoxCheckSize}">
+                        <Grid Name="PART_MovingKnobs" Width="{DynamicResource NoxCheckSize}" Height="{DynamicResource NoxCheckSize}">
+                            <Border Name="knob" Margin="{DynamicResource NoxThumbMargin}" Background="{DynamicResource NoxTextMutedBrush}" />
+                        </Grid>
+                    </Canvas>
+                    <Panel Grid.Row="1"
+                           Grid.Column="1"
+                           VerticalAlignment="Center"
+                           Margin="{DynamicResource NoxLabelGap}">
+                        <ContentPresenter Name="PART_OffContentPresenter" Content="{TemplateBinding OffContent}" ContentTemplate="{TemplateBinding OffContentTemplate}" />
+                        <ContentPresenter Name="PART_OnContentPresenter" Content="{TemplateBinding OnContent}" ContentTemplate="{TemplateBinding OnContentTemplate}" />
+                    </Panel>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^ /template/ ContentPresenter#PART_OnContentPresenter">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#track">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxTextBrush}" />
+        </Style>
+        <Style Selector="^:checked">
+            <Style Selector="^ /template/ Border#track">
+                <Setter Property="Background" Value="{DynamicResource NoxAccentBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxAccentBrush}" />
+            </Style>
+            <Style Selector="^ /template/ Border#knob">
+                <Setter Property="Background" Value="{DynamicResource NoxOnAccentBrush}" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_OnContentPresenter">
+                <Setter Property="Opacity" Value="1" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_OffContentPresenter">
+                <Setter Property="Opacity" Value="0" />
+            </Style>
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+            <Style Selector="^ /template/ Border#track">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+            </Style>
+            <Style Selector="^ /template/ Border#knob">
+                <Setter Property="Background" Value="{DynamicResource NoxBorderBrush}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

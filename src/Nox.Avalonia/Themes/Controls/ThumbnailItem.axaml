@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:ThumbnailItem}" TargetType="nox:ThumbnailItem">
+        <Setter Property="MinHeight" Value="{DynamicResource NoxThumbnailRowHeight}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel Background="{TemplateBinding Background}">
+                    <Border DockPanel.Dock="Left" Classes="thumbnail" Margin="{DynamicResource NoxColumnGapRight}">
+                        <Image Source="{TemplateBinding Thumbnail}" RenderOptions.BitmapInterpolationMode="None" />
+                    </Border>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      DockPanel.Dock="Right"
+                                      VerticalAlignment="Center"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" />
+                        <TextBlock Classes="caption" Text="{TemplateBinding Caption}" TextTrimming="CharacterEllipsis" />
+                    </StackPanel>
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

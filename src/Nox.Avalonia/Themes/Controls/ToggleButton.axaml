@@ -1,0 +1,15 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type ToggleButton}" TargetType="ToggleButton" BasedOn="{StaticResource {x:Type Button}}">
+        <Style Selector="^:checked">
+            <Setter Property="Background" Value="{DynamicResource NoxSelectionBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxAccentBrush}" />
+        </Style>
+        <Style Selector="^:checked:disabled">
+            <Setter Property="Background" Value="{DynamicResource NoxSurface3Brush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

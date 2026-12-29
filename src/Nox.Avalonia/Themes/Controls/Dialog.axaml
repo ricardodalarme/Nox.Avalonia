@@ -1,0 +1,98 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:Dialog}" TargetType="nox:Dialog">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface3Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxCardPadding}" />
+        <Setter Property="MinWidth" Value="{DynamicResource NoxDialogMinWidth}" />
+        <Setter Property="MaxWidth" Value="{DynamicResource NoxDialogMaxWidth}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Name="card"
+                        BoxShadow="{DynamicResource NoxDialogShadow}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
+                    <DockPanel>
+                        <Border Name="titlebar"
+                                DockPanel.Dock="Top"
+                                Height="{DynamicResource NoxHeaderHeight}"
+                                Padding="{DynamicResource NoxHeaderPadding}"
+                                Background="{DynamicResource NoxFieldBrush}">
+                            <DockPanel>
+                                <Button Name="PART_CloseButton"
+                                        DockPanel.Dock="Right"
+                                        Classes="icon"
+                                        AutomationProperties.Name="{TemplateBinding CloseText}">
+                                    <nox:Icon Data="{DynamicResource NoxIconClose}" />
+                                </Button>
+                                <nox:Icon Name="glyph"
+                                          DockPanel.Dock="Left"
+                                          IsVisible="False"
+                                          Margin="{DynamicResource NoxColumnGapRight}"
+                                          Foreground="{DynamicResource NoxErrorBrush}"
+                                          Data="{DynamicResource NoxIconError}" />
+                                <TextBlock Name="title"
+                                           VerticalAlignment="Center"
+                                           FontWeight="SemiBold"
+                                           TextTrimming="CharacterEllipsis"
+                                           Text="{TemplateBinding Title}" />
+                            </DockPanel>
+                        </Border>
+                        <Border DockPanel.Dock="Bottom"
+                                Padding="{DynamicResource NoxFooterPadding}"
+                                BorderBrush="{DynamicResource NoxBorderSubtleBrush}"
+                                BorderThickness="{DynamicResource NoxBorderThicknessTop}">
+                            <DockPanel>
+                                <Button Name="PART_TertiaryButton"
+                                        DockPanel.Dock="Left"
+                                        Margin="{DynamicResource NoxColumnGapRight}"
+                                        Content="{TemplateBinding TertiaryText}"
+                                        Command="{TemplateBinding TertiaryCommand}"
+                                        IsVisible="{TemplateBinding TertiaryText,
+                                                                    Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="{DynamicResource NoxSpace3}">
+                                    <Button Name="PART_SecondaryButton"
+                                            Content="{TemplateBinding SecondaryText}"
+                                            Command="{TemplateBinding SecondaryCommand}"
+                                            IsVisible="{TemplateBinding SecondaryText,
+                                                                        Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                    <Button Name="PART_PrimaryButton"
+                                            Classes="primary"
+                                            Content="{TemplateBinding PrimaryText}"
+                                            Command="{TemplateBinding PrimaryCommand}"
+                                            IsVisible="{TemplateBinding PrimaryText,
+                                                                        Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          TextWrapping="Wrap"
+                                          Padding="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:error">
+            <Style Selector="^ /template/ nox|Icon#glyph">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ TextBlock#title">
+                <Setter Property="Foreground" Value="{DynamicResource NoxErrorBrush}" />
+            </Style>
+        </Style>
+        <!-- the window has its own title bar and border -->
+        <Style Selector="^:windowed">
+            <Setter Property="BorderThickness" Value="0" />
+            <Style Selector="^ /template/ Border#titlebar">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

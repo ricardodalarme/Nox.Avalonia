@@ -1,0 +1,69 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="NoxExpanderHeader" TargetType="ToggleButton">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface3Brush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxControlPadding}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" MinHeight="{TemplateBinding MinHeight}">
+                    <DockPanel>
+                        <nox:Icon Name="chevron"
+                                  DockPanel.Dock="Left"
+                                  Size="12"
+                                  Data="{DynamicResource NoxIconChevronRight}" />
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          VerticalAlignment="Center"
+                                          Margin="{DynamicResource NoxLabelGap}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+        </Style>
+        <Style Selector="^:checked /template/ nox|Icon#chevron">
+            <Setter Property="Data" Value="{DynamicResource NoxIconChevronDown}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type Expander}" TargetType="Expander">
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="Background" Value="{DynamicResource NoxSurface2Brush}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxFormPadding}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <DockPanel>
+                        <ToggleButton Name="PART_toggle"
+                                      DockPanel.Dock="Top"
+                                      HorizontalAlignment="Stretch"
+                                      Theme="{StaticResource NoxExpanderHeader}"
+                                      Content="{TemplateBinding Header}"
+                                      ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                      IsChecked="{TemplateBinding IsExpanded,
+                                                                  Mode=TwoWay}" />
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          IsVisible="{TemplateBinding IsExpanded}"
+                                          Padding="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:up /template/ ToggleButton#PART_toggle">
+            <Setter Property="DockPanel.Dock" Value="Bottom" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

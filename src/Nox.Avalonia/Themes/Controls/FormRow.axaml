@@ -1,0 +1,56 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:FormRow}" TargetType="nox:FormRow">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                    <Label Name="PART_Label"
+                           VerticalAlignment="Top"
+                           VerticalContentAlignment="Center"
+                           Height="{DynamicResource NoxControlHeight}"
+                           Margin="{DynamicResource NoxColumnGapRight}"
+                           Width="{TemplateBinding LabelWidth}"
+                           Content="{TemplateBinding Label}" />
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Grid.Column="1"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    <Panel Grid.Row="1" Grid.Column="1">
+                        <TextBlock Name="hint"
+                                   Classes="caption"
+                                   Margin="{DynamicResource NoxCaptionGap}"
+                                   TextWrapping="Wrap"
+                                   Text="{TemplateBinding Hint}"
+                                   IsVisible="{TemplateBinding Hint,
+                                                               Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        <DockPanel Name="error" IsVisible="False" Margin="{DynamicResource NoxCaptionGap}">
+                            <nox:Icon DockPanel.Dock="Left"
+                                      VerticalAlignment="Top"
+                                      Size="12"
+                                      Foreground="{DynamicResource NoxErrorBrush}"
+                                      Data="{DynamicResource NoxIconError}" />
+                            <TextBlock Classes="errortext"
+                                       Margin="{DynamicResource NoxLabelGap}"
+                                       TextWrapping="Wrap"
+                                       Text="{TemplateBinding Error}" />
+                        </DockPanel>
+                    </Panel>
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:error">
+            <Style Selector="^ /template/ TextBlock#hint">
+                <Setter Property="Opacity" Value="0" />
+                <Setter Property="Height" Value="0" />
+            </Style>
+            <Style Selector="^ /template/ DockPanel#error">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+        <Style Selector="^:disabled /template/ Label#PART_Label">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

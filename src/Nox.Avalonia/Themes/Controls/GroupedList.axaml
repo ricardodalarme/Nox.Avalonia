@@ -1,0 +1,53 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:GroupedList}" TargetType="nox:GroupedList">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface1Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <DockPanel>
+                        <TextBox Name="PART_Search"
+                                 DockPanel.Dock="Top"
+                                 Margin="{DynamicResource NoxFormPadding}"
+                                 PlaceholderText="{TemplateBinding SearchHint}"
+                                 Text="{Binding FilterText, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                        <Panel>
+                            <ListBox Name="PART_List" Classes="flush">
+                                <ListBox.DataTemplates>
+                                    <DataTemplate DataType="nox:GroupedListHeader">
+                                        <DockPanel Background="Transparent">
+                                            <Panel DockPanel.Dock="Left" Width="{DynamicResource NoxTreeIndent}">
+                                                <nox:Icon Name="open"
+                                                          Size="12"
+                                                          IsVisible="{Binding IsExpanded}"
+                                                          Data="{DynamicResource NoxIconChevronDown}" />
+                                                <nox:Icon Size="12" IsVisible="{Binding !IsExpanded}" Data="{DynamicResource NoxIconChevronRight}" />
+                                            </Panel>
+                                            <TextBlock DockPanel.Dock="Right"
+                                                       Classes="caption"
+                                                       VerticalAlignment="Center"
+                                                       Text="{Binding Count}" />
+                                            <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Text="{Binding Name}" />
+                                        </DockPanel>
+                                    </DataTemplate>
+                                    <DataTemplate DataType="nox:GroupedListRow">
+                                        <ContentControl Padding="{DynamicResource NoxGroupIndent}" Content="{Binding Item}" ContentTemplate="{Binding $parent[nox:GroupedList].ItemTemplate}" />
+                                    </DataTemplate>
+                                </ListBox.DataTemplates>
+                            </ListBox>
+                            <nox:EmptyState Name="PART_Empty"
+                                            IsVisible="False"
+                                            VerticalAlignment="Top"
+                                            Message="{TemplateBinding NoMatchesText}"
+                                            ActionText="{TemplateBinding ClearFilterText}" />
+                        </Panel>
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

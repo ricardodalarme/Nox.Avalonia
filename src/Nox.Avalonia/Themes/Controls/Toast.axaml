@@ -1,0 +1,80 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type NotificationCard}" TargetType="NotificationCard">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface3Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderStrongBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Width="{DynamicResource NoxToastWidth}"
+                        Margin="{DynamicResource NoxPopupMargin}"
+                        BoxShadow="{DynamicResource NoxPopupShadow}"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{DynamicResource NoxBorderThickness}">
+                    <DockPanel Margin="{DynamicResource NoxFormPadding}">
+                        <nox:Icon Name="glyph"
+                                  DockPanel.Dock="Left"
+                                  VerticalAlignment="Top"
+                                  Size="14"
+                                  Margin="{DynamicResource NoxColumnGapRight}"
+                                  Data="{DynamicResource NoxIconCheck}" />
+                        <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:information /template/ nox|Icon#glyph">
+            <Setter Property="Foreground" Value="{DynamicResource NoxAccentBrush}" />
+            <Setter Property="Data" Value="{DynamicResource NoxIconRecent}" />
+        </Style>
+        <Style Selector="^:success /template/ nox|Icon#glyph">
+            <Setter Property="Foreground" Value="{DynamicResource NoxSuccessBrush}" />
+        </Style>
+        <Style Selector="^:warning /template/ nox|Icon#glyph">
+            <Setter Property="Foreground" Value="{DynamicResource NoxWarningBrush}" />
+            <Setter Property="Data" Value="{DynamicResource NoxIconWarning}" />
+        </Style>
+        <Style Selector="^:error /template/ nox|Icon#glyph">
+            <Setter Property="Foreground" Value="{DynamicResource NoxErrorBrush}" />
+            <Setter Property="Data" Value="{DynamicResource NoxIconError}" />
+        </Style>
+        <Style Selector="^[IsClosing=true]">
+            <Style.Animations>
+                <Animation Duration="0:0:0.15" FillMode="Forward">
+                    <KeyFrame Cue="0%">
+                        <Setter Property="Opacity" Value="1" />
+                    </KeyFrame>
+                    <KeyFrame Cue="100%">
+                        <Setter Property="Opacity" Value="0" />
+                        <Setter Property="(NotificationCard.IsClosed)" Value="True" />
+                    </KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type WindowNotificationManager}" TargetType="WindowNotificationManager">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ReversibleStackPanel Name="PART_Items" />
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^ /template/ ReversibleStackPanel#PART_Items">
+            <Setter Property="VerticalAlignment" Value="Bottom" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+        </Style>
+        <Style Selector="^:topleft /template/ ReversibleStackPanel#PART_Items, ^:topright /template/ ReversibleStackPanel#PART_Items, ^:topcenter /template/ ReversibleStackPanel#PART_Items">
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
+        <Style Selector="^:topleft /template/ ReversibleStackPanel#PART_Items, ^:bottomleft /template/ ReversibleStackPanel#PART_Items">
+            <Setter Property="HorizontalAlignment" Value="Left" />
+        </Style>
+        <Style Selector="^:topcenter /template/ ReversibleStackPanel#PART_Items, ^:bottomcenter /template/ ReversibleStackPanel#PART_Items">
+            <Setter Property="HorizontalAlignment" Value="Center" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

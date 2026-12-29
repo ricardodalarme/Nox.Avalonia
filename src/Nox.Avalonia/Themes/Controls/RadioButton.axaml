@@ -1,0 +1,62 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type RadioButton}" TargetType="RadioButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="{DynamicResource NoxLabelGap}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Grid ColumnDefinitions="Auto,*" Background="{TemplateBinding Background}">
+                    <Panel Width="{DynamicResource NoxCheckSize}" Height="{DynamicResource NoxCheckSize}" VerticalAlignment="Center">
+                        <Ellipse Name="ring"
+                                 StrokeThickness="1"
+                                 Fill="{DynamicResource NoxFieldBrush}"
+                                 Stroke="{DynamicResource NoxBorderStrongBrush}" />
+                        <Ellipse Name="dot"
+                                 IsVisible="False"
+                                 Width="{DynamicResource NoxDotSize}"
+                                 Height="{DynamicResource NoxDotSize}"
+                                 Fill="{DynamicResource NoxOnAccentBrush}" />
+                    </Panel>
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      Grid.Column="1"
+                                      Margin="{TemplateBinding Padding}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}"
+                                      RecognizesAccessKey="True"
+                                      VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                </Grid>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Ellipse#ring">
+            <Setter Property="Stroke" Value="{DynamicResource NoxTextBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Ellipse#ring">
+            <Setter Property="Fill" Value="{DynamicResource NoxPressedBrush}" />
+        </Style>
+        <Style Selector="^:checked">
+            <Style Selector="^ /template/ Ellipse#ring">
+                <Setter Property="Fill" Value="{DynamicResource NoxAccentBrush}" />
+                <Setter Property="Stroke" Value="{DynamicResource NoxAccentBrush}" />
+            </Style>
+            <Style Selector="^ /template/ Ellipse#dot">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+            <Style Selector="^ /template/ Ellipse#ring">
+                <Setter Property="Fill" Value="Transparent" />
+                <Setter Property="Stroke" Value="{DynamicResource NoxBorderSubtleBrush}" />
+            </Style>
+            <Style Selector="^:checked /template/ Ellipse#ring">
+                <Setter Property="Fill" Value="{DynamicResource NoxBorderBrush}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

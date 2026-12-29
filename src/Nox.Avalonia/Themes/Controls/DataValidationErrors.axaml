@@ -1,0 +1,36 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type DataValidationErrors}" TargetType="DataValidationErrors">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel>
+                    <ItemsControl DockPanel.Dock="Bottom"
+                                  x:DataType="Control"
+                                  DataContext="{TemplateBinding Owner}"
+                                  ItemsSource="{Binding (DataValidationErrors.Errors)}"
+                                  IsVisible="{Binding (DataValidationErrors.HasErrors)}">
+                        <ItemsControl.DataTemplates>
+                            <DataTemplate DataType="{x:Type x:Object}">
+                                <DockPanel Margin="{DynamicResource NoxCaptionGap}">
+                                    <nox:Icon DockPanel.Dock="Left"
+                                              VerticalAlignment="Top"
+                                              Size="12"
+                                              Foreground="{DynamicResource NoxErrorBrush}"
+                                              Data="{DynamicResource NoxIconError}" />
+                                    <TextBlock Margin="{DynamicResource NoxLabelGap}" Classes="errortext" TextWrapping="Wrap">
+                                        <TextBlock.Text>
+                                            <Binding Converter="{x:Static nox:Converters.ErrorMessage}" />
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ItemsControl.DataTemplates>
+                    </ItemsControl>
+                    <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

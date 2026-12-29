@@ -1,0 +1,86 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="NoxSliderThumb" TargetType="Thumb" BasedOn="{StaticResource {x:Type Thumb}}">
+        <Setter Property="Background" Value="{DynamicResource NoxTextMutedBrush}" />
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NoxTextBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+        <Setter Property="Background" Value="{DynamicResource NoxBorderBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxAccentBrush}" />
+        <Style Selector="^:horizontal">
+            <Setter Property="MinWidth" Value="{DynamicResource NoxSliderMinLength}" />
+            <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel Background="Transparent">
+                        <Border Height="{DynamicResource NoxMarkerSize}" VerticalAlignment="Center" Background="{TemplateBinding Background}" />
+                        <Track Name="PART_Track"
+                               Orientation="Horizontal"
+                               Minimum="{TemplateBinding Minimum}"
+                               Maximum="{TemplateBinding Maximum}"
+                               Value="{TemplateBinding Value,
+                                                       Mode=TwoWay}"
+                               IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                            <Track.DecreaseButton>
+                                <RepeatButton Name="PART_DecreaseButton"
+                                              Theme="{StaticResource NoxSliderFill}"
+                                              Height="{DynamicResource NoxMarkerSize}"
+                                              Background="{TemplateBinding Foreground}" />
+                            </Track.DecreaseButton>
+                            <Track.IncreaseButton>
+                                <RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource NoxTrackButton}" />
+                            </Track.IncreaseButton>
+                            <Thumb Name="thumb"
+                                   Theme="{StaticResource NoxSliderThumb}"
+                                   Width="{DynamicResource NoxSliderThumbWidth}"
+                                   Height="{DynamicResource NoxSliderThumbHeight}" />
+                        </Track>
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="^:vertical">
+            <Setter Property="MinHeight" Value="{DynamicResource NoxSliderMinLength}" />
+            <Setter Property="MinWidth" Value="{DynamicResource NoxRowHeight}" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Panel Background="Transparent">
+                        <Border Width="{DynamicResource NoxMarkerSize}" HorizontalAlignment="Center" Background="{TemplateBinding Background}" />
+                        <Track Name="PART_Track"
+                               Orientation="Vertical"
+                               Minimum="{TemplateBinding Minimum}"
+                               Maximum="{TemplateBinding Maximum}"
+                               Value="{TemplateBinding Value,
+                                                       Mode=TwoWay}"
+                               IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                            <Track.DecreaseButton>
+                                <RepeatButton Name="PART_DecreaseButton"
+                                              Theme="{StaticResource NoxSliderFill}"
+                                              Width="{DynamicResource NoxMarkerSize}"
+                                              Background="{TemplateBinding Foreground}" />
+                            </Track.DecreaseButton>
+                            <Track.IncreaseButton>
+                                <RepeatButton Name="PART_IncreaseButton" Theme="{StaticResource NoxTrackButton}" />
+                            </Track.IncreaseButton>
+                            <Thumb Name="thumb"
+                                   Theme="{StaticResource NoxSliderThumb}"
+                                   Width="{DynamicResource NoxSliderThumbHeight}"
+                                   Height="{DynamicResource NoxSliderThumbWidth}" />
+                        </Track>
+                    </Panel>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxBorderStrongBrush}" />
+            <Setter Property="Background" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NoxSliderFill" TargetType="RepeatButton" BasedOn="{StaticResource NoxTrackButton}" />
+</ResourceDictionary>

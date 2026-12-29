@@ -1,0 +1,68 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:Banner}" TargetType="nox:Banner">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface3Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxAccentBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxTipPadding}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <DockPanel>
+                        <nox:Icon Name="glyph" DockPanel.Dock="Left" Margin="{DynamicResource NoxColumnGapRight}" />
+                        <Button Name="PART_CloseButton"
+                                DockPanel.Dock="Right"
+                                Classes="icon"
+                                IsVisible="{TemplateBinding CanDismiss}"
+                                AutomationProperties.Name="{TemplateBinding DismissText}"
+                                ToolTip.Tip="{TemplateBinding DismissText}">
+                            <nox:Icon Data="{DynamicResource NoxIconClose}" />
+                        </Button>
+                        <Button DockPanel.Dock="Right"
+                                Margin="{DynamicResource NoxLabelGap}"
+                                Content="{TemplateBinding ActionText}"
+                                Command="{TemplateBinding Command}"
+                                IsVisible="{TemplateBinding ActionText,
+                                                            Converter={x:Static ObjectConverters.IsNotNull}}" />
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          VerticalAlignment="Center"
+                                          TextWrapping="Wrap"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:info /template/ nox|Icon#glyph">
+            <Setter Property="Foreground" Value="{DynamicResource NoxAccentBrush}" />
+            <Setter Property="Data" Value="{DynamicResource NoxIconRecent}" />
+        </Style>
+        <Style Selector="^:success">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxSuccessBrush}" />
+            <Style Selector="^ /template/ nox|Icon#glyph">
+                <Setter Property="Foreground" Value="{DynamicResource NoxSuccessBrush}" />
+                <Setter Property="Data" Value="{DynamicResource NoxIconCheck}" />
+            </Style>
+        </Style>
+        <Style Selector="^:warning">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxWarningBrush}" />
+            <Style Selector="^ /template/ nox|Icon#glyph">
+                <Setter Property="Foreground" Value="{DynamicResource NoxWarningBrush}" />
+                <Setter Property="Data" Value="{DynamicResource NoxIconWarning}" />
+            </Style>
+        </Style>
+        <Style Selector="^:error">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxErrorFillBrush}" />
+            <Style Selector="^ /template/ nox|Icon#glyph">
+                <Setter Property="Foreground" Value="{DynamicResource NoxErrorBrush}" />
+                <Setter Property="Data" Value="{DynamicResource NoxIconError}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

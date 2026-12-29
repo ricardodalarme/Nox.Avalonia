@@ -1,0 +1,91 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="NoxPaneHeader" TargetType="ToggleButton">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel Background="{TemplateBinding Background}">
+                    <nox:Icon Name="chevron"
+                              DockPanel.Dock="Left"
+                              Size="12"
+                              IsVisible="False"
+                              Margin="{DynamicResource NoxColumnGapRight}"
+                              Data="{DynamicResource NoxIconChevronUp}" />
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      VerticalAlignment="Center"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^.collapsible /template/ nox|Icon#chevron">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^:checked /template/ nox|Icon#chevron">
+            <Setter Property="Data" Value="{DynamicResource NoxIconChevronDown}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type nox:Pane}" TargetType="nox:Pane">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface2Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <DockPanel>
+                        <Border Name="header"
+                                DockPanel.Dock="Top"
+                                Height="{DynamicResource NoxHeaderHeight}"
+                                Padding="{DynamicResource NoxHeaderPadding}"
+                                Background="{DynamicResource NoxSurface3Brush}"
+                                BorderBrush="{DynamicResource NoxBorderSubtleBrush}"
+                                BorderThickness="{DynamicResource NoxBorderThicknessBottom}">
+                            <DockPanel>
+                                <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding Actions, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ItemsControl.ItemsPanel>
+                                        <ItemsPanelTemplate>
+                                            <StackPanel Orientation="Horizontal" />
+                                        </ItemsPanelTemplate>
+                                    </ItemsControl.ItemsPanel>
+                                </ItemsControl>
+                                <ToggleButton Name="PART_HeaderToggle"
+                                              Theme="{StaticResource NoxPaneHeader}"
+                                              HorizontalAlignment="Stretch"
+                                              FontWeight="SemiBold"
+                                              Focusable="False"
+                                              IsHitTestVisible="False"
+                                              Classes.collapsible="{TemplateBinding IsCollapsible}"
+                                              Content="{TemplateBinding Header}"
+                                              ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                              IsChecked="{TemplateBinding IsExpanded,
+                                                                          Mode=TwoWay}" />
+                            </DockPanel>
+                        </Border>
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Padding="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^.form">
+            <Setter Property="Padding" Value="{DynamicResource NoxFormPadding}" />
+        </Style>
+        <Style Selector="^:collapsible /template/ ToggleButton#PART_HeaderToggle">
+            <Setter Property="Focusable" Value="True" />
+            <Setter Property="IsHitTestVisible" Value="True" />
+        </Style>
+        <Style Selector="^:collapsible /template/ Border#header:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+        </Style>
+        <Style Selector="^:collapsed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

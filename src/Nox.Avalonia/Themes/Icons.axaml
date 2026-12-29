@@ -1,0 +1,39 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 16 × 16 grid, stroked: show them with nox:Icon -->
+    <StreamGeometry x:Key="NoxIconSave">M2.5 2.5h9l2 2v9h-11z M5 2.5v4h5v-4 M4.5 13.5v-4h7v4</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconNew">M3 1.5h7l3 3v10H3z M8 7v5 M5.5 9.5h5</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconOpen">M1.5 3.5h5l1.5 2h6.5v8h-13z</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconUndo">M6 3L2.5 6.5L6 10 M3 6.5h6.5a4 4 0 0 1 0 8H7</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconRedo">M10 3l3.5 3.5L10 10 M13 6.5H6.5a4 4 0 0 0 0 8H9</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconRevert">M3 3v4h4 M3.5 7a5 5 0 1 1 0 4</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconRecent">M8 2a6 6 0 1 0 .01 0 M8 5v3h3</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconCheck">M2 8.5l4 4l8-9</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconPlay">M4 2.5l9 5.5l-9 5.5z</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconStop">M4 4h8v8H4z</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconSelect">M2.5 2.5h3 M7 2.5h2 M10.5 2.5h3v3 M13.5 7v2 M13.5 10.5v3h-3 M9 13.5H7 M5.5 13.5h-3v-3 M2.5 9V7 M2.5 5.5v-3</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconPaint">M10 2l4 4l-7 7H3V9z M8.5 3.5l4 4</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconErase">M9 2.5l5 5l-6 6H5l-3-3z M6 6l5 5 M8 14h7</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconCollision">M2.5 2.5h11v11h-11z M5 5l6 6 M11 5l-6 6</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconAttribute">M2 2h6l6 6l-6 6l-6-6z M5 5h1</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconSpawn">M8 1.5v13 M8 2.5h6l-2 2.5l2 2.5H8 M4 14.5h8</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconNpc">M8 2a2.5 2.5 0 1 0 .01 0 M3 14c0-4 2-6 5-6s5 2 5 6</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconWarp">M9 2.5h4.5v11H9 M2 8h8 M7 5l3 3l-3 3</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconObject">M8 1.5l6 3v7l-6 3l-6-3v-7z M2 4.5l6 3l6-3 M8 7.5v7</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconFlags">M3 14.5v-13 M3 2.5h9v6H3</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconAdd">M8 3v10 M3 8h10</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconRemove">M3 8h10</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconClose">M4 4l8 8 M12 4l-8 8</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconDuplicate">M5.5 5.5h8v8h-8z M10.5 5.5v-3h-8v8h3</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconEye">M1 8c2-3 4.5-4.5 7-4.5S13 5 15 8c-2 3-4.5 4.5-7 4.5S3 11 1 8z M8 6a2 2 0 1 0 .01 0</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconEyeOff">M1 8c2-3 4.5-4.5 7-4.5S13 5 15 8 M2.5 13.5l11-11</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconUp">M8 13V3 M4 7l4-4l4 4</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconDown">M8 3v10 M4 9l4 4l4-4</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconMove">M8 1.5v13 M1.5 8h13 M6 3.5l2-2l2 2 M6 12.5l2 2l2-2 M3.5 6l-2 2l2 2 M12.5 6l2 2l-2 2</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconError">M4 4l8 8 M12 4l-8 8</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconWarning">M8 2l7 12H1z M8 6v4 M8 11.5v1</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconSearch">M7 2a5 5 0 1 0 .01 0 M11 11l3.5 3.5</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconChevronDown">M4 6l4 4l4-4</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconChevronUp">M4 10l4-4l4 4</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconChevronRight">M6 4l4 4l-4 4</StreamGeometry>
+    <StreamGeometry x:Key="NoxIconChevronLeft">M10 4l-4 4l4 4</StreamGeometry>
+</ResourceDictionary>

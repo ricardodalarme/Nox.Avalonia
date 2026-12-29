@@ -1,0 +1,86 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Padding" Value="{DynamicResource NoxLabelGap}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DataValidationErrors>
+                    <Grid ColumnDefinitions="Auto,*" Background="{TemplateBinding Background}">
+                        <Border Name="box"
+                                Width="{DynamicResource NoxCheckSize}"
+                                Height="{DynamicResource NoxCheckSize}"
+                                VerticalAlignment="Center"
+                                Background="{DynamicResource NoxFieldBrush}"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                BorderThickness="{DynamicResource NoxBorderThickness}"
+                                CornerRadius="{DynamicResource NoxCornerRadius}">
+                            <nox:Icon Name="mark"
+                                      IsVisible="False"
+                                      Size="12"
+                                      StrokeThickness="2"
+                                      Data="{DynamicResource NoxIconCheck}"
+                                      Foreground="{DynamicResource NoxOnAccentBrush}" />
+                        </Border>
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          Grid.Column="1"
+                                          Margin="{TemplateBinding Padding}"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}"
+                                          RecognizesAccessKey="True"
+                                          IsVisible="{TemplateBinding Content,
+                                                                      Converter={x:Static ObjectConverters.IsNotNull}}"
+                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
+                    </Grid>
+                </DataValidationErrors>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover /template/ Border#box">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxTextBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#box">
+            <Setter Property="Background" Value="{DynamicResource NoxPressedBrush}" />
+        </Style>
+        <Style Selector="^:checked, ^:indeterminate">
+            <Style Selector="^ /template/ Border#box">
+                <Setter Property="Background" Value="{DynamicResource NoxAccentBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxAccentBrush}" />
+            </Style>
+            <Style Selector="^ /template/ nox|Icon#mark">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:pointerover /template/ Border#box">
+                <Setter Property="Background" Value="{DynamicResource NoxAccentHoverBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxAccentHoverBrush}" />
+            </Style>
+            <Style Selector="^:pressed /template/ Border#box">
+                <Setter Property="Background" Value="{DynamicResource NoxAccentPressedBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxAccentPressedBrush}" />
+            </Style>
+        </Style>
+        <Style Selector="^:indeterminate /template/ nox|Icon#mark">
+            <Setter Property="Data" Value="{DynamicResource NoxIconRemove}" />
+        </Style>
+        <Style Selector="^:error /template/ Border#box">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxErrorFillBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+            <Style Selector="^ /template/ Border#box">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+            </Style>
+            <Style Selector="^:checked /template/ Border#box, ^:indeterminate /template/ Border#box">
+                <Setter Property="Background" Value="{DynamicResource NoxBorderBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderBrush}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

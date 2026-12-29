@@ -1,0 +1,64 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="NoxChevronToggle" TargetType="ToggleButton">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Background="Transparent" Width="{DynamicResource NoxTreeIndent}">
+                    <nox:Icon Name="chevron" Size="12" Data="{DynamicResource NoxIconChevronRight}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:checked /template/ nox|Icon#chevron">
+            <Setter Property="Data" Value="{DynamicResource NoxIconChevronDown}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type TreeViewItem}" TargetType="TreeViewItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxListRowPadding}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <StackPanel>
+                    <Border Name="PART_Header"
+                            Background="{TemplateBinding Background}"
+                            Focusable="True"
+                            MinHeight="{TemplateBinding MinHeight}"
+                            Padding="{TemplateBinding Padding}">
+                        <DockPanel Margin="{TemplateBinding Level, Converter={x:Static nox:Converters.TreeIndent}}">
+                            <ToggleButton Name="PART_ExpandCollapseChevron"
+                                          DockPanel.Dock="Left"
+                                          Focusable="False"
+                                          Theme="{StaticResource NoxChevronToggle}"
+                                          IsChecked="{TemplateBinding IsExpanded,
+                                                                      Mode=TwoWay}" />
+                            <ContentPresenter Name="PART_HeaderPresenter"
+                                              VerticalAlignment="Center"
+                                              Margin="{DynamicResource NoxLabelGap}"
+                                              Content="{TemplateBinding Header}"
+                                              ContentTemplate="{TemplateBinding HeaderTemplate}" />
+                        </DockPanel>
+                    </Border>
+                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" IsVisible="{TemplateBinding IsExpanded}" />
+                </StackPanel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^ /template/ Border#PART_Header:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#PART_Header">
+            <Setter Property="Background" Value="{DynamicResource NoxSelectionBrush}" />
+        </Style>
+        <Style Selector="^:empty /template/ ToggleButton#PART_ExpandCollapseChevron">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="IsHitTestVisible" Value="False" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

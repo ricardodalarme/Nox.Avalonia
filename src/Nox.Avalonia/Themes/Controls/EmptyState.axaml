@@ -1,0 +1,26 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:EmptyState}" TargetType="nox:EmptyState">
+        <Setter Property="Padding" Value="{DynamicResource NoxEmptyPadding}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                    <StackPanel VerticalAlignment="Center" Spacing="{DynamicResource NoxSpace3}">
+                        <TextBlock Classes="label"
+                                   Text="{TemplateBinding Message}"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap" />
+                        <Button HorizontalAlignment="Center"
+                                Content="{TemplateBinding ActionText}"
+                                Command="{TemplateBinding Command}"
+                                CommandParameter="{TemplateBinding CommandParameter}"
+                                IsVisible="{TemplateBinding ActionText,
+                                                            Converter={x:Static ObjectConverters.IsNotNull}}" />
+                    </StackPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

@@ -1,0 +1,87 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type ComboBox}" TargetType="ComboBox">
+        <Setter Property="Background" Value="{DynamicResource NoxFieldBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource NoxCornerRadius}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxControlHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxControlPadding}" />
+        <Setter Property="MaxDropDownHeight" Value="{DynamicResource NoxPopupMaxHeight}" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusAdorner" Value="{StaticResource NoxOutsideFocusAdorner}" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DataValidationErrors>
+                    <Panel>
+                        <Border Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}">
+                            <DockPanel Margin="{TemplateBinding Padding}">
+                                <nox:Icon DockPanel.Dock="Right" Data="{DynamicResource NoxIconChevronDown}" />
+                                <Panel>
+                                    <TextBlock Name="PART_Watermark"
+                                               VerticalAlignment="Center"
+                                               Foreground="{DynamicResource NoxTextMutedBrush}"
+                                               Text="{TemplateBinding PlaceholderText}"
+                                               IsVisible="{TemplateBinding SelectionBoxItem,
+                                                                           Converter={x:Static ObjectConverters.IsNull}}" />
+                                    <ContentControl Content="{TemplateBinding SelectionBoxItem}"
+                                                    ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
+                                    <TextBox Name="PART_EditableTextBox"
+                                             IsVisible="{TemplateBinding IsEditable}"
+                                             MinHeight="0"
+                                             Padding="0"
+                                             BorderThickness="0"
+                                             Background="Transparent"
+                                             Text="{TemplateBinding Text,
+                                                                    Mode=TwoWay}" />
+                                </Panel>
+                            </DockPanel>
+                        </Border>
+                        <Popup Name="PART_Popup"
+                               IsOpen="{TemplateBinding IsDropDownOpen,
+                                                        Mode=TwoWay}"
+                               PlacementTarget="{TemplateBinding}"
+                               HorizontalOffset="-8"
+                               VerticalOffset="-8"
+                               IsLightDismissEnabled="True"
+                               InheritsTransform="True">
+                            <Border Classes="popup" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                <ScrollViewer HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}" VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                                    <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                                </ScrollViewer>
+                            </Border>
+                        </Popup>
+                    </Panel>
+                </DataValidationErrors>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderStrongBrush}" />
+        </Style>
+        <Style Selector="^:dropdownopen">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxAccentBrush}" />
+        </Style>
+        <Style Selector="^:error">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxErrorFillBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

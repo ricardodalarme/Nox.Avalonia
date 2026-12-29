@@ -1,0 +1,41 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type AutoCompleteBox}" TargetType="AutoCompleteBox">
+        <Setter Property="Background" Value="{DynamicResource NoxFieldBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxControlHeight}" />
+        <Setter Property="MaxDropDownHeight" Value="{DynamicResource NoxPopupMaxHeight}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DataValidationErrors>
+                    <Panel>
+                        <TextBox Name="PART_TextBox"
+                                 Background="{TemplateBinding Background}"
+                                 BorderBrush="{TemplateBinding BorderBrush}"
+                                 BorderThickness="{TemplateBinding BorderThickness}"
+                                 Foreground="{TemplateBinding Foreground}"
+                                 PlaceholderText="{TemplateBinding PlaceholderText}" />
+                        <Popup Name="PART_Popup"
+                               PlacementTarget="{TemplateBinding}"
+                               IsLightDismissEnabled="False"
+                               HorizontalOffset="-8"
+                               VerticalOffset="-8"
+                               MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                            <Border Classes="popup" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">
+                                <ListBox Name="PART_SelectingItemsControl"
+                                         Classes="flush"
+                                         Focusable="False"
+                                         ItemTemplate="{TemplateBinding ItemTemplate}" />
+                            </Border>
+                        </Popup>
+                    </Panel>
+                </DataValidationErrors>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

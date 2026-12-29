@@ -1,0 +1,116 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+        <Setter Property="Background" Value="{DynamicResource NoxFieldBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource NoxCornerRadius}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource NoxSelectionBrush}" />
+        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxControlHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxControlPadding}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="Cursor" Value="IBeam" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="ScrollViewer.IsScrollChainingEnabled" Value="True" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DataValidationErrors>
+                    <Panel>
+                        <Border Name="border"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="{TemplateBinding CornerRadius}">
+                            <DockPanel>
+                                <ContentPresenter DockPanel.Dock="Left" Content="{TemplateBinding InnerLeftContent}" />
+                                <ContentPresenter DockPanel.Dock="Right" Content="{TemplateBinding InnerRightContent}" />
+                                <ScrollViewer Name="PART_ScrollViewer"
+                                              Padding="{TemplateBinding Padding}"
+                                              HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                              VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}"
+                                              IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}">
+                                    <Panel VerticalAlignment="{TemplateBinding VerticalContentAlignment}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}">
+                                        <TextBlock Name="PART_Watermark"
+                                                   Foreground="{DynamicResource NoxTextMutedBrush}"
+                                                   Text="{TemplateBinding PlaceholderText}"
+                                                   TextAlignment="{TemplateBinding TextAlignment}"
+                                                   TextWrapping="{TemplateBinding TextWrapping}">
+                                            <TextBlock.IsVisible>
+                                                <MultiBinding Converter="{x:Static BoolConverters.And}">
+                                                    <Binding Path="PreeditText" ElementName="PART_TextPresenter" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                                                    <Binding Path="Text" RelativeSource="{RelativeSource TemplatedParent}" Converter="{x:Static StringConverters.IsNullOrEmpty}" />
+                                                </MultiBinding>
+                                            </TextBlock.IsVisible>
+                                        </TextBlock>
+                                        <TextPresenter Name="PART_TextPresenter"
+                                                       Text="{TemplateBinding Text,
+                                                                              Mode=TwoWay}"
+                                                       CaretIndex="{TemplateBinding CaretIndex}"
+                                                       CaretBrush="{TemplateBinding CaretBrush}"
+                                                       CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
+                                                       SelectionStart="{TemplateBinding SelectionStart}"
+                                                       SelectionEnd="{TemplateBinding SelectionEnd}"
+                                                       SelectionBrush="{TemplateBinding SelectionBrush}"
+                                                       SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                                       TextAlignment="{TemplateBinding TextAlignment}"
+                                                       TextWrapping="{TemplateBinding TextWrapping}"
+                                                       LineHeight="{TemplateBinding LineHeight}"
+                                                       LetterSpacing="{TemplateBinding LetterSpacing}"
+                                                       PasswordChar="{TemplateBinding PasswordChar}"
+                                                       RevealPassword="{TemplateBinding RevealPassword}" />
+                                    </Panel>
+                                </ScrollViewer>
+                            </DockPanel>
+                        </Border>
+                        <Rectangle Name="dashes"
+                                   IsVisible="False"
+                                   IsHitTestVisible="False"
+                                   Stroke="{DynamicResource NoxBorderBrush}"
+                                   StrokeThickness="1"
+                                   StrokeDashArray="{DynamicResource NoxDashArray}" />
+                    </Panel>
+                </DataValidationErrors>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^[AcceptsReturn=True]">
+            <Setter Property="Padding" Value="{DynamicResource NoxMultilinePadding}" />
+            <Setter Property="MinHeight" Value="{DynamicResource NoxMultilineMinHeight}" />
+            <Setter Property="VerticalContentAlignment" Value="Top" />
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#border">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderStrongBrush}" />
+        </Style>
+        <Style Selector="^:focus /template/ Border#border">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxAccentBrush}" />
+        </Style>
+        <Style Selector="^[IsReadOnly=True]">
+            <Style Selector="^ /template/ Border#border">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+            </Style>
+            <Style Selector="^ /template/ Rectangle#dashes">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^:focus /template/ Rectangle#dashes">
+                <Setter Property="Stroke" Value="{DynamicResource NoxAccentBrush}" />
+            </Style>
+        </Style>
+        <Style Selector="^:error /template/ Border#border">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxErrorFillBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+            <Style Selector="^ /template/ Border#border">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

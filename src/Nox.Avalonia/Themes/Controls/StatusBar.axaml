@@ -1,0 +1,34 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:StatusBar}" TargetType="nox:StatusBar">
+        <Setter Property="Background" Value="{DynamicResource NoxFieldBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThicknessTop}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxControlPadding}" />
+        <Setter Property="Height" Value="{DynamicResource NoxStatusBarHeight}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <DockPanel>
+                        <ItemsPresenter Name="PART_ItemsPresenter" DockPanel.Dock="Right" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                        <TextBlock VerticalAlignment="Center"
+                                   Foreground="{DynamicResource NoxTextMutedBrush}"
+                                   Text="{TemplateBinding Message}"
+                                   TextTrimming="CharacterEllipsis" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="{DynamicResource NoxSpace3}" />
+            </ItemsPanelTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

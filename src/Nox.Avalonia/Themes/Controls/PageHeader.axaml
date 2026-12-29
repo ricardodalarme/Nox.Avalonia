@@ -1,0 +1,42 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:PageHeader}" TargetType="nox:PageHeader">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface2Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThicknessBottom}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxControlPadding}" />
+        <Setter Property="Height" Value="{DynamicResource NoxPageHeaderHeight}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        Padding="{TemplateBinding Padding}">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Left"
+                                Classes="thumbnail"
+                                Margin="{DynamicResource NoxColumnGapRight}"
+                                IsVisible="{TemplateBinding Thumbnail,
+                                                            Converter={x:Static ObjectConverters.IsNotNull}}">
+                            <Image Source="{TemplateBinding Thumbnail}" RenderOptions.BitmapInterpolationMode="None" />
+                        </Border>
+                        <ItemsControl DockPanel.Dock="Right" VerticalAlignment="Center" ItemsSource="{Binding Actions, RelativeSource={RelativeSource TemplatedParent}}">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <StackPanel Orientation="Horizontal" Spacing="{DynamicResource NoxSpace3}" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Classes="title" Text="{TemplateBinding Title}" TextTrimming="CharacterEllipsis" />
+                            <TextBlock Classes="caption" Text="{TemplateBinding Caption}" TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

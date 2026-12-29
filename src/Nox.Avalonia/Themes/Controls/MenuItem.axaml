@@ -1,0 +1,122 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="NoxTopMenuItem" TargetType="MenuItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxControlPadding}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <ContentPresenter Name="PART_HeaderPresenter"
+                                          VerticalAlignment="Center"
+                                          RecognizesAccessKey="True"
+                                          Content="{TemplateBinding Header}"
+                                          ContentTemplate="{TemplateBinding HeaderTemplate}" />
+                    </Border>
+                    <Popup Name="PART_Popup"
+                           Placement="BottomEdgeAlignedLeft"
+                           HorizontalOffset="-8"
+                           VerticalOffset="-8"
+                           IsOpen="{TemplateBinding IsSubMenuOpen,
+                                                    Mode=TwoWay}"
+                           OverlayInputPassThroughElement="{Binding $parent[Menu]}">
+                        <Border Classes="popup">
+                            <ScrollViewer>
+                                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" Grid.IsSharedSizeScope="True" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover, ^:selected, ^:open">
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type MenuItem}" TargetType="MenuItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxControlPadding}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Border Name="row" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                        <DockPanel>
+                            <Panel DockPanel.Dock="Left" Width="{DynamicResource NoxMenuIconWidth}">
+                                <ContentPresenter Name="PART_IconPresenter"
+                                                  HorizontalAlignment="Left"
+                                                  VerticalAlignment="Center"
+                                                  Content="{TemplateBinding Icon}" />
+                                <nox:Icon Name="check"
+                                          IsVisible="False"
+                                          HorizontalAlignment="Left"
+                                          Data="{DynamicResource NoxIconCheck}" />
+                            </Panel>
+                            <nox:Icon Name="chevron"
+                                      DockPanel.Dock="Right"
+                                      Size="12"
+                                      Margin="{DynamicResource NoxLabelGap}"
+                                      Data="{DynamicResource NoxIconChevronRight}" />
+                            <TextBlock DockPanel.Dock="Right"
+                                       Margin="{DynamicResource NoxLabelGap}"
+                                       VerticalAlignment="Center"
+                                       Foreground="{DynamicResource NoxTextMutedBrush}"
+                                       Text="{Binding InputGesture, RelativeSource={RelativeSource TemplatedParent}}" />
+                            <ContentPresenter Name="PART_HeaderPresenter"
+                                              VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"
+                                              Content="{TemplateBinding Header}"
+                                              ContentTemplate="{TemplateBinding HeaderTemplate}" />
+                        </DockPanel>
+                    </Border>
+                    <Popup Name="PART_Popup"
+                           Placement="RightEdgeAlignedTop"
+                           HorizontalOffset="-16"
+                           VerticalOffset="-10"
+                           IsOpen="{TemplateBinding IsSubMenuOpen,
+                                                    Mode=TwoWay}">
+                        <Border Classes="popup">
+                            <ScrollViewer>
+                                <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                        </Border>
+                    </Popup>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:separator">
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Separator />
+                </ControlTemplate>
+            </Setter>
+        </Style>
+        <Style Selector="^:empty /template/ nox|Icon#chevron">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="^:checked">
+            <Style Selector="^ /template/ nox|Icon#check">
+                <Setter Property="IsVisible" Value="True" />
+            </Style>
+            <Style Selector="^ /template/ ContentPresenter#PART_IconPresenter">
+                <Setter Property="IsVisible" Value="False" />
+            </Style>
+        </Style>
+        <Style Selector="^:selected, ^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+        </Style>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+</ResourceDictionary>

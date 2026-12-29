@@ -1,0 +1,90 @@
+﻿<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:nox="using:Nox.Avalonia">
+
+    <!-- text classes: pick one instead of setting sizes in views -->
+    <Style Selector="TextBlock.title">
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeTitle}" />
+        <Setter Property="LineHeight" Value="{DynamicResource NoxLineHeightTitle}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.heading">
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeHeading}" />
+        <Setter Property="LineHeight" Value="{DynamicResource NoxLineHeightHeading}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="TextBlock.body">
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="LineHeight" Value="{DynamicResource NoxLineHeightBody}" />
+    </Style>
+    <Style Selector="TextBlock.label">
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
+        <Setter Property="LineHeight" Value="{DynamicResource NoxLineHeightBody}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextMutedBrush}" />
+    </Style>
+    <Style Selector="TextBlock.caption">
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeCaption}" />
+        <Setter Property="LineHeight" Value="{DynamicResource NoxLineHeightCaption}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextMutedBrush}" />
+    </Style>
+    <Style Selector="TextBlock.mono">
+        <Setter Property="FontFamily" Value="{DynamicResource NoxMonoFontFamily}" />
+    </Style>
+    <Style Selector="TextBlock.errortext">
+        <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeCaption}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxErrorBrush}" />
+    </Style>
+    <Style Selector="TextBlock:disabled">
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+    </Style>
+
+    <!-- shared pieces of the templates -->
+    <Style Selector="Border.popup">
+        <Setter Property="Margin" Value="{DynamicResource NoxPopupMargin}" />
+        <Setter Property="Padding" Value="{DynamicResource NoxPopupPadding}" />
+        <Setter Property="MinWidth" Value="{DynamicResource NoxMenuMinWidth}" />
+        <Setter Property="Background" Value="{DynamicResource NoxSurface3Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderStrongBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="BoxShadow" Value="{DynamicResource NoxPopupShadow}" />
+    </Style>
+    <Style Selector="Border.thumbnail">
+        <Setter Property="Width" Value="{DynamicResource NoxThumbnailS}" />
+        <Setter Property="Height" Value="{DynamicResource NoxThumbnailS}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Background" Value="{DynamicResource NoxFieldBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+    </Style>
+    <Style Selector="Border.thumbnail Image">
+        <Setter Property="Width" Value="{DynamicResource NoxThumbnailImage}" />
+        <Setter Property="Height" Value="{DynamicResource NoxThumbnailImage}" />
+    </Style>
+
+    <Style Selector="Menu &gt; MenuItem">
+        <Setter Property="Theme" Value="{DynamicResource NoxTopMenuItem}" />
+    </Style>
+
+    <!-- a list without focus shows its selection quietly -->
+    <Style Selector="ListBox:not(.segmented):not(.assets):not(:focus-within) ListBoxItem:selected">
+        <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+    </Style>
+    <!-- muted text is too faint on a selected row -->
+    <Style Selector="ListBoxItem:selected TextBlock.caption">
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+    </Style>
+
+    <Style Selector="nox|Toolbar:horizontal Separator">
+        <Setter Property="Width" Value="1" />
+        <Setter Property="Height" Value="{DynamicResource NoxSeparatorLength}" />
+        <Setter Property="Margin" Value="{DynamicResource NoxToolbarSeparatorMargin}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="nox|Toolbar:vertical Separator">
+        <Setter Property="Width" Value="{DynamicResource NoxSeparatorLength}" />
+        <Setter Property="Margin" Value="{DynamicResource NoxRailSeparatorMargin}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+    </Style>
+    <Style Selector="nox|StatusBar Button">
+        <Setter Property="MinHeight" Value="0" />
+        <Setter Property="Padding" Value="{DynamicResource NoxBadgePadding}" />
+    </Style>
+</Styles>

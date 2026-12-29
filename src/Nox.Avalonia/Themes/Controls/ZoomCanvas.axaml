@@ -1,0 +1,58 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:conv="using:Avalonia.Controls.Converters">
+    <ControlTheme x:Key="{x:Type nox:ZoomCanvas}" TargetType="nox:ZoomCanvas">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface0Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                    <DockPanel>
+                        <Border DockPanel.Dock="Top"
+                                IsVisible="{TemplateBinding ShowOptionBar}"
+                                Height="{DynamicResource NoxOptionBarHeight}"
+                                Padding="{DynamicResource NoxHeaderPadding}"
+                                Background="{DynamicResource NoxSurface2Brush}"
+                                BorderBrush="{DynamicResource NoxBorderSubtleBrush}"
+                                BorderThickness="{DynamicResource NoxBorderThicknessBottom}">
+                            <DockPanel>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button Name="PART_FitButton"
+                                            Classes="quiet"
+                                            Content="{TemplateBinding FitText}"
+                                            IsVisible="{TemplateBinding FitText,
+                                                                        Converter={x:Static ObjectConverters.IsNotNull}}" />
+                                    <Button Name="PART_ZoomOutButton" Classes="icon" AutomationProperties.Name="{TemplateBinding ZoomOutText}">
+                                        <nox:Icon Data="{DynamicResource NoxIconRemove}" />
+                                    </Button>
+                                    <TextBlock VerticalAlignment="Center" Text="{Binding Zoom, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:P0}}" />
+                                    <Button Name="PART_ZoomInButton" Classes="icon" AutomationProperties.Name="{TemplateBinding ZoomInText}">
+                                        <nox:Icon Data="{DynamicResource NoxIconAdd}" />
+                                    </Button>
+                                </StackPanel>
+                                <TextBlock VerticalAlignment="Center" FontWeight="SemiBold" Text="{TemplateBinding Title}" />
+                            </DockPanel>
+                        </Border>
+                        <Panel Name="PART_Well" ClipToBounds="True" Background="{TemplateBinding Background}">
+                            <nox:ZoomGrid Name="PART_Grid" IsVisible="{TemplateBinding ShowGrid}" Stroke="{DynamicResource NoxHoverBrush}" />
+                            <!-- a canvas, so the content takes its own size -->
+                            <Canvas>
+                                <Panel Name="PART_World" RenderTransformOrigin="0,0">
+                                    <ContentPresenter Name="PART_ContentPresenter"
+                                                      RenderOptions.BitmapInterpolationMode="None"
+                                                      Content="{TemplateBinding Content}"
+                                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                    <ContentPresenter Content="{TemplateBinding Overlay}" />
+                                </Panel>
+                            </Canvas>
+                        </Panel>
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>
