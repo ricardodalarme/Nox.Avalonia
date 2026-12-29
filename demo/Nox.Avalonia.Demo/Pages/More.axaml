@@ -1,0 +1,129 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.More"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             x:DataType="demo:Sample">
+    <ScrollViewer>
+        <WrapPanel Margin="12">
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="RadioButton and ToggleSwitch" />
+                    <WrapPanel Classes="row">
+                        <RadioButton Content="Off" />
+                        <RadioButton Content="On" IsChecked="True" />
+                        <RadioButton Content="Hover" demo:State.Force="pointerover" />
+                        <RadioButton Content="Disabled" IsEnabled="False" />
+                        <RadioButton Content="On, disabled"
+                                     GroupName="d"
+                                     IsChecked="True"
+                                     IsEnabled="False" />
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <ToggleSwitch />
+                        <ToggleSwitch IsChecked="True" />
+                        <ToggleSwitch IsEnabled="False" />
+                        <ToggleSwitch IsChecked="True" IsEnabled="False" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Slider and ProgressBar" />
+                    <WrapPanel Classes="row">
+                        <Slider Width="200" Value="40" />
+                        <Slider Width="120" Value="60" IsEnabled="False" />
+                        <Slider Orientation="Vertical" Height="80" Value="50" />
+                    </WrapPanel>
+                    <ProgressBar Value="45" />
+                    <ProgressBar Value="70" ShowProgressText="True" MinHeight="16" />
+                    <ProgressBar IsIndeterminate="True" />
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Menu, context menu, flyout" />
+                    <Menu HorizontalAlignment="Stretch">
+                        <MenuItem Header="_File" />
+                        <MenuItem Header="_Edit" demo:State.Force="selected" />
+                        <MenuItem Header="_View" />
+                    </Menu>
+                    <Border Classes="popup" Width="220" HorizontalAlignment="Left">
+                        <StackPanel>
+                            <MenuItem Header="Undo" InputGesture="Ctrl+Z" />
+                            <MenuItem Header="Redo" IsEnabled="False" InputGesture="Ctrl+Y" />
+                            <MenuItem Header="-" />
+                            <MenuItem Header="Show grid" ToggleType="CheckBox" IsChecked="True" />
+                            <MenuItem Header="Recent" demo:State.Force="selected">
+                                <MenuItem Header="One" />
+                            </MenuItem>
+                        </StackPanel>
+                    </Border>
+                    <Button Content="Context menu (right click)" HorizontalAlignment="Left">
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Cut" />
+                                <MenuItem Header="Copy" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    <Button Content="Flyout" HorizontalAlignment="Left">
+                        <Button.Flyout>
+                            <Flyout>
+                                <TextBlock Text="A flyout." />
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="TreeView" />
+                    <TreeView Name="Tree" ItemsSource="{Binding Tree}" Height="170">
+                        <TreeView.ItemTemplate>
+                            <TreeDataTemplate DataType="demo:Node" ItemsSource="{Binding Children}">
+                                <TextBlock Text="{Binding Name}" />
+                            </TreeDataTemplate>
+                        </TreeView.ItemTemplate>
+                        <TreeView.Styles>
+                            <Style Selector="TreeViewItem">
+                                <Setter Property="IsExpanded" Value="True" />
+                            </Style>
+                        </TreeView.Styles>
+                    </TreeView>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="GridSplitter, AutoCompleteBox, GroupBox" />
+                    <Grid ColumnDefinitions="*,4,*" Height="70">
+                        <TextBlock Text="Left" Margin="8" />
+                        <GridSplitter Grid.Column="1" />
+                        <TextBlock Grid.Column="2" Text="Right" Margin="8" />
+                    </Grid>
+                    <AutoCompleteBox ItemsSource="{Binding Rarities}" PlaceholderText="Type a rarity" />
+                    <GroupBox Header="Atmosphere">
+                        <CheckBox Content="Rain" />
+                    </GroupBox>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Toast" />
+                    <NotificationCard NotificationType="Information" HorizontalAlignment="Left">
+                        <TextBlock Text="Recovery copy saved." TextWrapping="Wrap" />
+                    </NotificationCard>
+                    <NotificationCard NotificationType="Success" HorizontalAlignment="Left">
+                        <TextBlock Text="Build finished." TextWrapping="Wrap" />
+                    </NotificationCard>
+                    <NotificationCard NotificationType="Warning" HorizontalAlignment="Left">
+                        <TextBlock Text="2 entries have no icon." TextWrapping="Wrap" />
+                    </NotificationCard>
+                    <NotificationCard NotificationType="Error" HorizontalAlignment="Left">
+                        <TextBlock Text="Could not save items.json." TextWrapping="Wrap" />
+                    </NotificationCard>
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,95 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.Editing"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             x:DataType="demo:Sample">
+    <ScrollViewer>
+        <WrapPanel Margin="12">
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Form row" />
+                    <nox:FormRow Label="_Name">
+                        <TextBox Text="Ember Tonic" />
+                    </nox:FormRow>
+                    <nox:FormRow Label="_Price" Hint="Sell value in gold.">
+                        <NumericUpDown Value="45" Width="150" HorizontalAlignment="Left" />
+                    </nox:FormRow>
+                    <nox:FormRow Label="_Stack size" Error="Use a number from 1 to 99.">
+                        <NumericUpDown Value="120" Width="150" HorizontalAlignment="Left" />
+                    </nox:FormRow>
+                    <nox:FormRow Label="Key" IsEnabled="False">
+                        <TextBox Text="—" />
+                    </nox:FormRow>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Resource picker field" />
+                    <nox:ResourcePicker ChooseText="Choose…"
+                                        ClearText="Clear"
+                                        PlaceholderText="None"
+                                        ChooseCommand="{Binding Nothing}"
+                                        ClearCommand="{Binding Nothing}"
+                                        Value="x"
+                                        DisplayName="iron_sword.png"
+                                        Thumbnail="{Binding Sword}" />
+                    <nox:ResourcePicker ChooseText="Choose…"
+                                        ClearText="Clear"
+                                        PlaceholderText="None"
+                                        ChooseCommand="{Binding Nothing}"
+                                        ClearCommand="{Binding Nothing}" />
+                    <nox:ResourcePicker ChooseText="Choose…"
+                                        ClearText="Clear"
+                                        PlaceholderText="None"
+                                        ChooseCommand="{Binding Nothing}"
+                                        ClearCommand="{Binding Nothing}"
+                                        Value="x"
+                                        DisplayName="gone.png"
+                                        IsMissing="True" />
+                    <nox:ResourcePicker ChooseText="Choose…"
+                                        ClearText="Clear"
+                                        PlaceholderText="None"
+                                        ChooseCommand="{Binding Nothing}"
+                                        ClearCommand="{Binding Nothing}"
+                                        IsEnabled="False" />
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="600">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Rule builder" />
+                    <nox:RuleBuilder ItemsSource="{Binding Rules}"
+                                     WhenText="When"
+                                     IfText="If"
+                                     ThenText="Then"
+                                     AddConditionText="Condition"
+                                     AddEffectText="Action"
+                                     RemoveText="Remove"
+                                     MoveUpText="Move up"
+                                     MoveDownText="Move down"
+                                     AddConditionCommand="{Binding Nothing}"
+                                     AddEffectCommand="{Binding Nothing}"
+                                     RemoveCommand="{Binding Remove}"
+                                     MoveCommand="{Binding Move}">
+                        <nox:RuleBuilder.Styles>
+                            <Style Selector="nox|RuleRow" x:DataType="demo:Rule">
+                                <Setter Property="Kind" Value="{Binding Kind}" />
+                                <Setter Property="IsInvalid" Value="{Binding Invalid}" />
+                            </Style>
+                        </nox:RuleBuilder.Styles>
+                        <nox:RuleBuilder.ItemTemplate>
+                            <DataTemplate DataType="demo:Rule">
+                                <StackPanel Orientation="Horizontal" Spacing="6">
+                                    <ComboBox SelectedIndex="0">
+                                        <ComboBoxItem Content="{Binding Slot}" />
+                                    </ComboBox>
+                                    <TextBox Text="{Binding Value, Mode=OneWay}" Width="80" IsVisible="{Binding Value, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </nox:RuleBuilder.ItemTemplate>
+                    </nox:RuleBuilder>
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

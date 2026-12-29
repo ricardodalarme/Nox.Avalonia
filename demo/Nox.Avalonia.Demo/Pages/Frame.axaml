@@ -1,0 +1,150 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.Frame"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             x:DataType="demo:Sample">
+    <ScrollViewer>
+        <WrapPanel Margin="12">
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="TabControl and TabItem" />
+                    <TabControl>
+                        <TabItem Header="Inspector" />
+                        <TabItem Header="Map properties" demo:State.Force="pointerover" />
+                        <TabItem Header="Events" />
+                        <TabItem Header="Off" IsEnabled="False" />
+                    </TabControl>
+                    <TabControl TabStripPlacement="Left" HorizontalAlignment="Left">
+                        <TabItem Header="General" />
+                        <TabItem Header="Atmosphere" demo:State.Force="pointerover" />
+                        <TabItem Header="Links" />
+                        <TabItem Header="Audio" IsEnabled="False" />
+                    </TabControl>
+                    <TabControl TabStripPlacement="Bottom">
+                        <TabItem Header="Problems" />
+                        <TabItem Header="Play log" />
+                    </TabControl>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Pane with header and actions" />
+                    <nox:Pane Header="Maps" Width="260" HorizontalAlignment="Left">
+                        <nox:Pane.Actions>
+                            <Button Classes="icon">
+                                <nox:Icon Data="{DynamicResource NoxIconAdd}" Size="14" />
+                            </Button>
+                            <Button Classes="icon" demo:State.Force="pointerover">
+                                <nox:Icon Data="{DynamicResource NoxIconRemove}" Size="14" />
+                            </Button>
+                        </nox:Pane.Actions>
+                        <ListBox Classes="flush" SelectedIndex="0">
+                            <ListBoxItem Content="Briarwood Village" />
+                            <ListBoxItem Content="North Road" />
+                        </ListBox>
+                    </nox:Pane>
+                    <nox:Pane Header="Problems"
+                              IsCollapsible="True"
+                              IsExpanded="False"
+                              Width="260"
+                              HorizontalAlignment="Left">
+                        <TextBlock Text="Nothing" />
+                    </nox:Pane>
+                    <nox:Pane Classes="form"
+                              Header="Collapsible, open"
+                              IsCollapsible="True"
+                              Width="260"
+                              HorizontalAlignment="Left">
+                        <TextBox PlaceholderText="Name" />
+                    </nox:Pane>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Toolbar, groups and Separator" />
+                    <nox:Toolbar OverflowText="More">
+                        <Button Classes="quiet">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <nox:Icon Data="{DynamicResource NoxIconNew}" Size="14" />
+                                <TextBlock Text="New" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="quiet" demo:State.Force="pointerover">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <nox:Icon Data="{DynamicResource NoxIconOpen}" Size="14" />
+                                <TextBlock Text="Open" />
+                            </StackPanel>
+                        </Button>
+                        <Separator />
+                        <Button Classes="primary" Content="Save" />
+                        <Button Classes="icon" AutomationProperties.Name="Undo" ToolTip.Tip="Undo">
+                            <nox:Icon Data="{DynamicResource NoxIconUndo}" Size="16" />
+                        </Button>
+                        <Button Classes="icon"
+                                AutomationProperties.Name="Redo"
+                                ToolTip.Tip="Redo"
+                                IsEnabled="False">
+                            <nox:Icon Data="{DynamicResource NoxIconRedo}" Size="16" />
+                        </Button>
+                    </nox:Toolbar>
+                    <nox:Toolbar OverflowText="More" Width="200" HorizontalAlignment="Left">
+                        <Button Classes="quiet">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <nox:Icon Data="{DynamicResource NoxIconNew}" Size="14" />
+                                <TextBlock Text="New" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="quiet">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <nox:Icon Data="{DynamicResource NoxIconOpen}" Size="14" />
+                                <TextBlock Text="Open" />
+                            </StackPanel>
+                        </Button>
+                        <Separator />
+                        <Button Classes="quiet">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <nox:Icon Data="{DynamicResource NoxIconSave}" Size="14" />
+                                <TextBlock Text="Save" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="icon" AutomationProperties.Name="Undo" ToolTip.Tip="Undo">
+                            <nox:Icon Data="{DynamicResource NoxIconUndo}" Size="16" />
+                        </Button>
+                        <Button Classes="icon"
+                                AutomationProperties.Name="Redo"
+                                ToolTip.Tip="Redo"
+                                IsEnabled="False">
+                            <nox:Icon Data="{DynamicResource NoxIconRedo}" Size="16" />
+                        </Button>
+                    </nox:Toolbar>
+                    <nox:Toolbar Orientation="Vertical" Height="130" HorizontalAlignment="Left">
+                        <Button Classes="icon" AutomationProperties.Name="Select" ToolTip.Tip="Select">
+                            <nox:Icon Data="{DynamicResource NoxIconSelect}" Size="16" />
+                        </Button>
+                        <ToggleButton Classes="icon" IsChecked="True">
+                            <nox:Icon Data="{DynamicResource NoxIconPaint}" Size="16" />
+                        </ToggleButton>
+                        <Button Classes="icon" AutomationProperties.Name="Erase" ToolTip.Tip="Erase">
+                            <nox:Icon Data="{DynamicResource NoxIconErase}" Size="16" />
+                        </Button>
+                    </nox:Toolbar>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Page header and status bar" />
+                    <nox:PageHeader Title="Ember Tonic" Caption="Item · ember_tonic" Thumbnail="{Binding Sword}">
+                        <nox:PageHeader.Actions>
+                            <TextBox Width="100" PlaceholderText="Filter" />
+                        </nox:PageHeader.Actions>
+                    </nox:PageHeader>
+                    <nox:StatusBar Message="Recovery copy saved">
+                        <Button Classes="quiet" Content="● 3 unsaved" />
+                        <Button Classes="quiet" Content="✕ 2" Foreground="{DynamicResource NoxErrorBrush}" />
+                    </nox:StatusBar>
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

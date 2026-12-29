@@ -1,0 +1,92 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.Overlays"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             x:DataType="demo:Sample">
+    <ScrollViewer>
+        <WrapPanel Margin="12">
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Dialog: confirm, destructive, error" />
+                    <nox:Dialog Kind="Confirm"
+                                Title="Unsaved changes"
+                                CloseText="Close"
+                                PrimaryText="Save all"
+                                SecondaryText="Cancel"
+                                TertiaryText="Discard"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Left">
+                        <TextBlock Text="Save changes to 3 files?" TextWrapping="Wrap" />
+                    </nox:Dialog>
+                    <nox:Dialog Kind="Destructive"
+                                Title="Delete Ember Tonic?"
+                                CloseText="Close"
+                                PrimaryText="Delete item"
+                                SecondaryText="Cancel"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Left">
+                        <TextBlock Text="4 entries use this item. Their references will break." TextWrapping="Wrap" />
+                    </nox:Dialog>
+                    <nox:Dialog Kind="Error"
+                                Title="Could not save"
+                                CloseText="Close"
+                                SecondaryText="Close"
+                                Margin="0,0,0,8"
+                                HorizontalAlignment="Left">
+                        <TextBlock Text="items.json is read-only." TextWrapping="Wrap" />
+                    </nox:Dialog>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="ToolTip" />
+                    <ToolTip HorizontalAlignment="Left">
+                        <TextBlock><Run Text="Paint " /><Run Text="B" Foreground="{DynamicResource NoxTextMutedBrush}" /></TextBlock>
+                    </ToolTip>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Zoomable canvas" />
+                    <nox:ZoomCanvas Height="240"
+                                    Title="Paint"
+                                    FitText="Fit"
+                                    ZoomInText="Zoom in"
+                                    ZoomOutText="Zoom out"
+                                    ShowGrid="True">
+                        <Border Width="220" Height="132">
+                            <Border Width="22"
+                                    Height="22"
+                                    Margin="66,44,0,0"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Top"
+                                    BorderThickness="2"
+                                    BorderBrush="{DynamicResource NoxAccentBrush}" />
+                        </Border>
+                    </nox:ZoomCanvas>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Empty state" />
+                    <nox:EmptyState Message="No bonuses yet." ActionText="Add bonus" Command="{Binding Nothing}" />
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Banner" />
+                    <nox:Banner Kind="Info"
+                                ActionText="Reload"
+                                CanDismiss="True"
+                                DismissText="Dismiss">
+                        A new version of the map is available.
+                    </nox:Banner>
+                    <nox:Banner Kind="Success">Saved 3 files.</nox:Banner>
+                    <nox:Banner Kind="Warning">2 entries have no icon.</nox:Banner>
+                    <nox:Banner Kind="Error">items.json is read-only.</nox:Banner>
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,14 +1,10 @@
-<Application
-    x:Class="Nox.Avalonia.Demo.App"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:nox="clr-namespace:Nox.Avalonia;assembly=Nox.Avalonia"
-    xmlns:noxdg="clr-namespace:Nox.Avalonia.DataGrid;assembly=Nox.Avalonia.DataGrid"
-    xmlns:noxpg="clr-namespace:Nox.Avalonia.PropertyGrid;assembly=Nox.Avalonia.PropertyGrid"
-    RequestedThemeVariant="Dark">
+<Application x:Class="Nox.Avalonia.Demo.App"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             RequestedThemeVariant="Dark">
     <Application.Styles>
         <nox:NoxTheme />
-        <noxdg:NoxDataGridTheme />
-        <noxpg:NoxPropertyGridTheme />
+        <StyleInclude Source="/Gallery.axaml" />
     </Application.Styles>
 </Application>

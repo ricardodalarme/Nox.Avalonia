@@ -1,18 +1,22 @@
-using System;
 using Avalonia;
+using Avalonia.Headless;
 
 namespace Nox.Avalonia.Demo;
 
-class Program
+internal static class Program
 {
     [STAThread]
-    public static void Main(string[] args)
+    public static int Main(string[] args)
     {
-        BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
+        // --screenshots <folder> renders every page in both themes without a display.
+        if (args is ["--screenshots", var folder])
+        {
+            Screenshots.Take(folder);
+            return 0;
+        }
+
+        return BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 
-    public static AppBuilder BuildAvaloniaApp()
-    {
-        return AppBuilder.Configure<App>().UsePlatformDetect().WithInterFont().LogToTrace();
-    }
+    public static AppBuilder BuildAvaloniaApp() => AppBuilder.Configure<App>().UsePlatformDetect().LogToTrace();
 }

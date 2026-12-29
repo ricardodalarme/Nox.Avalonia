@@ -1,0 +1,174 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.Inputs"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             x:DataType="demo:Sample">
+    <ScrollViewer>
+        <WrapPanel Margin="12">
+            <Border Classes="card" Width="660">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="TextBox" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <TextBox Width="150" Text="Ember Tonic" />
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <TextBox Width="150" Text="Ember Tonic" demo:State.Force="pointerover" />
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <TextBox Width="150" Text="Ember Tonic" demo:State.Force="focus" />
+                            <TextBlock Classes="caption" Text="Focus" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <TextBox Width="150"
+                                     Text="Ember Tonic"
+                                     demo:State.Force="focus"
+                                     SelectionStart="0"
+                                     SelectionEnd="5" />
+                            <TextBlock Classes="caption" Text="Selection" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <TextBox Width="150" Text="" PlaceholderText="Search items" />
+                            <TextBlock Classes="caption" Text="Watermark" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <TextBox Width="150" Text="Ember Tonic" IsReadOnly="True" />
+                            <TextBlock Classes="caption" Text="Read-only" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <TextBox Width="150" Text="Ember Tonic" IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <TextBox Width="300" Text="{Binding StackSize, Mode=OneWay}" />
+                            <TextBlock Classes="caption" Text="Invalid" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <TextBox Width="310"
+                                     AcceptsReturn="True"
+                                     TextWrapping="Wrap"
+                                     Text="A warm draught brewed from ember root." />
+                            <TextBlock Classes="caption" Text="Multiline" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="NumericUpDown" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <NumericUpDown Width="140"
+                                           Value="64"
+                                           Minimum="1"
+                                           Maximum="99" />
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <NumericUpDown Width="140"
+                                           Value="64"
+                                           Minimum="1"
+                                           Maximum="99"
+                                           demo:State.Force="pointerover" />
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <NumericUpDown Width="140"
+                                           Value="64"
+                                           Minimum="1"
+                                           Maximum="99"
+                                           IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <NumericUpDown Width="140"
+                                           Value="99"
+                                           Minimum="1"
+                                           Maximum="99" />
+                            <TextBlock Classes="caption" Text="At max" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <NumericUpDown Width="140" Value="120" demo:State.Force="error" />
+                            <TextBlock Classes="caption" Text="Invalid" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="ComboBox and ComboBoxItem" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <ComboBox Width="150" ItemsSource="{Binding Rarities}" SelectedIndex="1" />
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ComboBox Width="150"
+                                      ItemsSource="{Binding Rarities}"
+                                      SelectedIndex="1"
+                                      demo:State.Force="pointerover" />
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ComboBox Width="150"
+                                      ItemsSource="{Binding Rarities}"
+                                      SelectedIndex="1"
+                                      demo:State.Force="error" />
+                            <TextBlock Classes="caption" Text="Invalid" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ComboBox Width="150"
+                                      ItemsSource="{Binding Rarities}"
+                                      SelectedIndex="1"
+                                      IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <ComboBox Width="150" PlaceholderText="Rarity" ItemsSource="{Binding Rarities}" />
+                    </WrapPanel>
+                    <Border Width="200"
+                            HorizontalAlignment="Left"
+                            BorderThickness="1"
+                            BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                            Background="{DynamicResource NoxSurface3Brush}">
+                        <StackPanel>
+                            <ComboBoxItem Content="Common" />
+                            <ComboBoxItem Content="Uncommon" IsSelected="True" />
+                            <ComboBoxItem Content="Rare" demo:State.Force="pointerover" />
+                            <ComboBoxItem Content="Unique" IsEnabled="False" />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="CheckBox" />
+                    <WrapPanel Classes="row">
+                        <CheckBox Content="Off" />
+                        <CheckBox Content="Hover" demo:State.Force="pointerover" />
+                        <CheckBox Content="On" IsChecked="True" />
+                        <CheckBox Content="Mixed" IsThreeState="True" IsChecked="{x:Null}" />
+                        <CheckBox Content="Pressed" IsChecked="True" demo:State.Force="pressed" />
+                        <CheckBox Content="Invalid" demo:State.Force="error" />
+                        <CheckBox Content="Disabled" IsEnabled="False" />
+                        <CheckBox Content="On, disabled" IsChecked="True" IsEnabled="False" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Data validation errors" />
+                    <TextBox Width="150" HorizontalAlignment="Left" Text="{Binding StackSize, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

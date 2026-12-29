@@ -1,0 +1,185 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.Lists"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             x:DataType="demo:Sample">
+    <ScrollViewer>
+        <WrapPanel Margin="12">
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="ListBox and ListBoxItem" />
+                    <ListBox Name="States">
+                        <ListBoxItem>
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Classes="caption" Text="Rest" />
+                                <TextBlock Text="Iron Sword" />
+                            </DockPanel>
+                        </ListBoxItem>
+                        <ListBoxItem demo:State.Force="pointerover">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Classes="caption" Text="Hover" />
+                                <TextBlock Text="Iron Sword" />
+                            </DockPanel>
+                        </ListBoxItem>
+                        <ListBoxItem IsSelected="True">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Classes="caption" Text="Selected, unfocused list" />
+                                <TextBlock Text="Iron Sword" />
+                            </DockPanel>
+                        </ListBoxItem>
+                        <ListBoxItem IsEnabled="False">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Classes="caption" Text="Disabled" />
+                                <TextBlock Text="Iron Sword" />
+                            </DockPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <DockPanel>
+                                <nox:Badge DockPanel.Dock="Right" Kind="Unsaved" />
+                                <TextBlock Text="Iron Sword" />
+                            </DockPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <DockPanel>
+                                <nox:Badge DockPanel.Dock="Right" Kind="Error" Value="Error" />
+                                <TextBlock Text="Iron Sword" />
+                            </DockPanel>
+                        </ListBoxItem>
+                        <ListBoxItem>
+                            <DockPanel>
+                                <nox:Badge DockPanel.Dock="Right" Kind="Warning" Value="Warning" />
+                                <TextBlock Text="Iron Sword" />
+                            </DockPanel>
+                        </ListBoxItem>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Thumbnail list item and asset grid" />
+                    <ListBox Name="Thumbs" ItemsSource="{Binding Entries}" SelectedIndex="1">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="demo:Entry">
+                                <nox:ThumbnailItem Thumbnail="{Binding Icon}" Title="{Binding Name}" Caption="{Binding Kind}">
+                                    <nox:Badge Kind="Unsaved" />
+                                </nox:ThumbnailItem>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <ListBox Classes="assets flush" SelectedIndex="1" ItemsSource="{Binding Tiles}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate DataType="IImage">
+                                <Image Source="{Binding}" Width="24" Height="24" />
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="260">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Grouped, searchable list" />
+                    <nox:GroupedList Width="230"
+                                     Height="260"
+                                     HorizontalAlignment="Left"
+                                     ItemsSource="{Binding Kinds}"
+                                     GroupSelector="{Binding Group, DataType=demo:Kind}"
+                                     FilterSelector="{Binding Name, DataType=demo:Kind}"
+                                     SearchHint="Search kinds"
+                                     NoMatchesText="Nothing matches."
+                                     ClearFilterText="Clear">
+                        <nox:GroupedList.ItemTemplate>
+                            <DataTemplate DataType="demo:Kind">
+                                <TextBlock Text="{Binding Name}" />
+                            </DataTemplate>
+                        </nox:GroupedList.ItemTemplate>
+                    </nox:GroupedList>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="260">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Expander" />
+                    <Expander Header="Expanded" IsExpanded="True">
+                        <TextBlock Text="Content of the section." />
+                    </Expander>
+                    <Expander Header="Collapsed" />
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Badge" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <nox:Badge Kind="Count" Value="48" />
+                            <TextBlock Classes="caption" Text="Count" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <nox:Badge Kind="Error" Value="2" />
+                            <TextBlock Classes="caption" Text="Error" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <nox:Badge Kind="Warning" Value="1" />
+                            <TextBlock Classes="caption" Text="Warning" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <nox:Badge Kind="Success" Value="Valid" />
+                            <TextBlock Classes="caption" Text="OK" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <nox:Badge Kind="Unsaved" />
+                            <TextBlock Classes="caption" Text="Unsaved" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="300">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="ScrollViewer and ScrollBar" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <ScrollViewer Height="90" Width="120" VerticalScrollBarVisibility="Visible">
+                                <StackPanel>
+                                    <TextBlock Text="Row 1" />
+                                    <TextBlock Text="Row 2" />
+                                    <TextBlock Text="Row 3" />
+                                    <TextBlock Text="Row 4" />
+                                    <TextBlock Text="Row 5" />
+                                    <TextBlock Text="Row 6" />
+                                    <TextBlock Text="Row 7" />
+                                    <TextBlock Text="Row 8" />
+                                    <TextBlock Text="Row 9" />
+                                    <TextBlock Text="Row 10" />
+                                    <TextBlock Text="Row 11" />
+                                    <TextBlock Text="Row 12" />
+                                </StackPanel>
+                            </ScrollViewer>
+                            <TextBlock Classes="caption" Text="Always shown" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ScrollViewer Height="90"
+                                          Width="120"
+                                          VerticalScrollBarVisibility="Visible"
+                                          IsEnabled="False">
+                                <StackPanel>
+                                    <TextBlock Text="Row 1" />
+                                    <TextBlock Text="Row 2" />
+                                    <TextBlock Text="Row 3" />
+                                    <TextBlock Text="Row 4" />
+                                    <TextBlock Text="Row 5" />
+                                    <TextBlock Text="Row 6" />
+                                    <TextBlock Text="Row 7" />
+                                    <TextBlock Text="Row 8" />
+                                    <TextBlock Text="Row 9" />
+                                    <TextBlock Text="Row 10" />
+                                    <TextBlock Text="Row 11" />
+                                    <TextBlock Text="Row 12" />
+                                </StackPanel>
+                            </ScrollViewer>
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

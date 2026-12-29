@@ -1,0 +1,413 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.Foundations"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             x:DataType="demo:Sample">
+    <ScrollViewer>
+        <WrapPanel Margin="12">
+            <Border Classes="card" Width="300">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Surfaces and borders" />
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxSurface0Brush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxSurface0Brush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxSurface1Brush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxSurface1Brush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxSurface2Brush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxSurface2Brush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxSurface3Brush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxSurface3Brush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxFieldBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxFieldBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxPressedBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxPressedBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxHoverBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxHoverBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxBorderSubtleBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxBorderSubtleBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxBorderBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxBorderBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxBorderStrongBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxBorderStrongBrush" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="300">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Text, accent and status" />
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxTextBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxTextBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxTextMutedBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxTextMutedBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxTextDisabledBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxTextDisabledBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxAccentBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxAccentBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxAccentHoverBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxAccentHoverBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxAccentPressedBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxAccentPressedBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxOnAccentBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxOnAccentBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxSelectionBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxSelectionBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxFocusBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxFocusBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxErrorBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxErrorBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxErrorFillBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxErrorFillBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxWarningBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxWarningBrush" />
+                    </DockPanel>
+                    <DockPanel Height="24">
+                        <Border DockPanel.Dock="Left"
+                                Width="36"
+                                Height="20"
+                                Margin="0,0,10,0"
+                                BorderThickness="1"
+                                BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                Background="{DynamicResource NoxSuccessBrush}" />
+                        <TextBlock Classes="mono" VerticalAlignment="Center" Text="NoxSuccessBrush" />
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="300">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Type" />
+                    <TextBlock Classes="title" Text="Title 15 / 20 semibold" />
+                    <TextBlock Classes="heading" Text="Heading 13 / 18 semibold" />
+                    <TextBlock Classes="body" Text="Body 12 / 16 regular" />
+                    <TextBlock Classes="label" Text="Label 12 / 16 regular, muted" />
+                    <TextBlock Classes="caption" Text="Caption 11 / 14 regular, muted" />
+                    <TextBlock Classes="mono" Text="Monospace 12 / 16: ember_tonic" />
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Icon set" />
+                    <WrapPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconSave}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Save" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconNew}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="New" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconOpen}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Open" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconUndo}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Undo" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconRedo}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Redo" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconRevert}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Revert" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconRecent}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Recent" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconCheck}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Check" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconPlay}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Play" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconStop}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Stop" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconSelect}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Select" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconPaint}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Paint" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconErase}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Erase" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconCollision}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Collision" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconAttribute}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Attribute" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconSpawn}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Spawn" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconNpc}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Npc" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconWarp}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Warp" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconObject}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Object" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconFlags}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Flags" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconAdd}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Add" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconRemove}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Remove" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconClose}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Close" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconDuplicate}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Duplicate" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconEye}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Eye" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconEyeOff}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="EyeOff" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconUp}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Up" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconDown}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Down" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconMove}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Move" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconError}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Error" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconWarning}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Warning" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconSearch}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="Search" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconChevronDown}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="ChevronDown" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconChevronUp}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="ChevronUp" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconChevronRight}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="ChevronRight" />
+                        </StackPanel>
+                        <StackPanel Width="76" Spacing="2" Margin="0,0,0,8">
+                            <nox:Icon Data="{DynamicResource NoxIconChevronLeft}" Size="16" />
+                            <TextBlock Classes="caption" HorizontalAlignment="Center" Text="ChevronLeft" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>

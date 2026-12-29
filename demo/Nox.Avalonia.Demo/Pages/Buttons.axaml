@@ -1,0 +1,207 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.Buttons"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             x:DataType="demo:Sample">
+    <ScrollViewer>
+        <WrapPanel Margin="12">
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Button" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <Button Content="Validate" />
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Content="Validate" demo:State.Force="pointerover" />
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Content="Validate" demo:State.Force="pointerover pressed" />
+                            <TextBlock Classes="caption" Text="Pressed" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Content="Validate" IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <Button Classes="primary" Content="Save" />
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="primary" Content="Save" demo:State.Force="pointerover" />
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="primary" Content="Save" demo:State.Force="pointerover pressed" />
+                            <TextBlock Classes="caption" Text="Pressed" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="primary" Content="Save" IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <Button Classes="destructive" Content="Delete" />
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="destructive" Content="Delete" demo:State.Force="pointerover" />
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="destructive" Content="Delete" demo:State.Force="pointerover pressed" />
+                            <TextBlock Classes="caption" Text="Pressed" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="destructive" Content="Delete" IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <Button Classes="quiet" Content="Cancel" />
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="quiet" Content="Cancel" demo:State.Force="pointerover" />
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="quiet" Content="Cancel" demo:State.Force="pointerover pressed" />
+                            <TextBlock Classes="caption" Text="Pressed" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="quiet" Content="Cancel" IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <Button Classes="">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <nox:Icon Data="{DynamicResource NoxIconSave}" Size="14" />
+                                <TextBlock Text="Save" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="primary">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <nox:Icon Data="{DynamicResource NoxIconSave}" Size="14" />
+                                <TextBlock Text="Save all" />
+                            </StackPanel>
+                        </Button>
+                        <Button Classes="destructive primary" Content="Delete item" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Icon button and icon toggle" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <Button Classes="icon">
+                                <nox:Icon Data="{DynamicResource NoxIconPaint}" Size="16" />
+                            </Button>
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="icon" demo:State.Force="pointerover">
+                                <nox:Icon Data="{DynamicResource NoxIconPaint}" Size="16" />
+                            </Button>
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="icon" demo:State.Force="pointerover pressed">
+                                <nox:Icon Data="{DynamicResource NoxIconPaint}" Size="16" />
+                            </Button>
+                            <TextBlock Classes="caption" Text="Pressed" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <Button Classes="icon" IsEnabled="False">
+                                <nox:Icon Data="{DynamicResource NoxIconPaint}" Size="16" />
+                            </Button>
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <ToggleButton Classes="icon" IsChecked="True">
+                                <nox:Icon Data="{DynamicResource NoxIconPaint}" Size="16" />
+                            </ToggleButton>
+                            <TextBlock Classes="caption" Text="Checked" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="ToggleButton" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <ToggleButton Content="Grid" />
+                            <TextBlock Classes="caption" Text="Rest" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ToggleButton Content="Grid" demo:State.Force="pointerover" />
+                            <TextBlock Classes="caption" Text="Hover" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ToggleButton Content="Grid" demo:State.Force="pointerover pressed" />
+                            <TextBlock Classes="caption" Text="Pressed" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ToggleButton Content="Grid" IsChecked="True" />
+                            <TextBlock Classes="caption" Text="On" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ToggleButton Content="Grid" IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ToggleButton Content="Grid" IsChecked="True" IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="On, disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Segmented group" />
+                    <WrapPanel Classes="row">
+                        <StackPanel Classes="state">
+                            <ListBox Classes="segmented" ItemsSource="{Binding Views}" SelectedIndex="0" />
+                            <TextBlock Classes="caption" Text="List selected" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ListBox Classes="segmented" SelectedIndex="0">
+                                <ListBoxItem Content="List" />
+                                <ListBoxItem Content="Graph" demo:State.Force="pointerover" />
+                            </ListBox>
+                            <TextBlock Classes="caption" Text="Graph hovered" />
+                        </StackPanel>
+                        <StackPanel Classes="state">
+                            <ListBox Classes="segmented"
+                                     ItemsSource="{Binding Views}"
+                                     SelectedIndex="0"
+                                     IsEnabled="False" />
+                            <TextBlock Classes="caption" Text="Disabled" />
+                        </StackPanel>
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Focus (press Tab)" />
+                    <WrapPanel Classes="row">
+                        <Button Name="Focused" Content="Focused" />
+                        <Button Content="Next" />
+                    </WrapPanel>
+                </StackPanel>
+            </Border>
+        </WrapPanel>
+    </ScrollViewer>
+</UserControl>
