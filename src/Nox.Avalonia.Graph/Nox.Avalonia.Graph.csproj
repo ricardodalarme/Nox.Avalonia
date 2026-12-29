@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <Description>Node graph control in the Nox theme: nodes with ports, automatic layout, zoom, pan and linking.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Nox.Avalonia\Nox.Avalonia.csproj" />
+    </ItemGroup>
+</Project>

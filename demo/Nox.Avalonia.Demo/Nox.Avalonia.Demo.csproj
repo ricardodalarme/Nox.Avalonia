@@ -14,5 +14,6 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\Nox.Avalonia\Nox.Avalonia.csproj" />
+        <ProjectReference Include="..\..\src\Nox.Avalonia.Graph\Nox.Avalonia.Graph.csproj" />
     </ItemGroup>
 </Project>

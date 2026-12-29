@@ -1,0 +1,25 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.GraphPage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:nox="using:Nox.Avalonia"
+             xmlns:graph="using:Nox.Avalonia.Graph">
+    <DockPanel Margin="12">
+        <nox:Toolbar DockPanel.Dock="Top">
+            <Button Classes="quiet" Content="Fit" Click="OnFit" />
+            <Button Classes="quiet" Content="Tidy up" Click="OnTidy" />
+            <TextBlock VerticalAlignment="Center" Text="{Binding #Graph.Zoom, StringFormat={}{0:P0}}" />
+            <TextBlock VerticalAlignment="Center"
+                       Margin="12,0"
+                       Classes="label"
+                       Text="Click the target of the link, or press Esc."
+                       IsVisible="{Binding #Graph.IsLinking}" />
+        </nox:Toolbar>
+        <graph:GraphView Name="Graph"
+                         AutomationProperties.Name="Dialogue graph"
+                         AddPortText="+ Add choice"
+                         NodeNameFormat="Line {0}"
+                         TextNameFormat="Text of {0}"
+                         PortNameFormat="Choice {1} of {0}"
+                         AddPortNameFormat="Add choice to {0}" />
+    </DockPanel>
+</UserControl>

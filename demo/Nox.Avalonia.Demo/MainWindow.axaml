@@ -37,6 +37,9 @@
             <TabItem Header="More controls">
                 <pages:More />
             </TabItem>
+            <TabItem Header="Graph">
+                <pages:GraphPage />
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>

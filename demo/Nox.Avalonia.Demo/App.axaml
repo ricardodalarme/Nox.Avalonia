@@ -5,6 +5,7 @@
              RequestedThemeVariant="Dark">
     <Application.Styles>
         <nox:NoxTheme />
+        <StyleInclude Source="avares://Nox.Avalonia.Graph/NoxGraphTheme.axaml" />
         <StyleInclude Source="/Gallery.axaml" />
     </Application.Styles>
 </Application>
