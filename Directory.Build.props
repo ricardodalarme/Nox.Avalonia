@@ -1,14 +1,16 @@
 <Project>
   <PropertyGroup>
     <!-- Versioning & Ownership -->
-    <Version>1.1.1</Version>
+    <Version>2.0.0</Version>
     <Authors>Ricardo Dalarme</Authors>
     <Company>Nox</Company>
     <Copyright>Copyright (c) 2026 Ricardo Dalarme</Copyright>
 
     <!-- Language & Compiler Settings -->
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
@@ -20,7 +22,7 @@
     <PackageProjectUrl>https://github.com/ricardodalarme/Nox.Avalonia</PackageProjectUrl>
     <RepositoryUrl>https://github.com/ricardodalarme/Nox.Avalonia</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
-    <PackageTags>avalonia;theme;dark-theme;game-engine;game-editor;ide;docking;datagrid;propertygrid;net10</PackageTags>
+    <PackageTags>avalonia;theme;dark-theme;game-engine;game-editor;ide;docking;datagrid;propertygrid;net11</PackageTags>
 
     <!-- Embedded Assets -->
     <PackageReadmeFile>README.md</PackageReadmeFile>

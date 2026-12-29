@@ -1,0 +1,16 @@
+{
+    "IndentSize": 4,
+    "AttributesTolerance": 3,
+    "MaxAttributeCharactersPerLine": 120,
+    "MaxAttributesPerLine": 1,
+    "KeepFirstAttributeOnSameLine": true,
+    "EnableAttributeReordering": false,
+    "ReorderSetters": "None",
+    "ReorderVSM": "None",
+    "ReorderGridChildren": false,
+    "ReorderCanvasChildren": false,
+    "FormatMarkupExtension": true,
+    "SpaceBeforeClosingSlash": true,
+    "CommentPadding": 1,
+    "NewlineExemptionElements": "RadialGradientBrush, GradientStop, LinearGradientBrush, ScaleTransform, SkewTransform, RotateTransform, TranslateTransform, Trigger, Condition"
+}
