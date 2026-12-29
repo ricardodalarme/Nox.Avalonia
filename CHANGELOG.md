@@ -1,5 +1,32 @@
 # Changelog
 
+## 2.0.0
+
+A rebuild on a new design system. Nothing from 1.x is kept compatible.
+
+### Added
+
+- Semantic tokens for colors, sizes, spacing and type, with dark and light themes.
+- Controls: `Pane`, `Toolbar`, `PageHeader`, `StatusBar`, `Badge`, `ThumbnailItem`, `GroupedList`,
+  `FormRow`, `ResourcePicker`, `RuleBuilder`, `Dialog`, `ZoomCanvas`, `EmptyState`, `Banner`, `Icon`.
+- `Nox.Avalonia.Graph`, a node graph control.
+- `[TableEditor]` for editing lists of objects as tables in the property grid.
+
+### Changed
+
+- .NET 11 and Avalonia 12.2.
+- Every control template is new. The per-control color keys are gone.
+- Inter is the default font.
+
+### Removed
+
+- `WindowEx`, `GroupBox`, `DisabledButtonExtras` and the `CommandBar` theme.
+
+### Fixed
+
+- Windows paint their background and popups open without a template override.
+- Disabled buttons, left-placed tabs, `TextBlock` styles and the focus adorner.
+
 ## 1.1.1
 
 - Fixed `CommandBar` overflow popup template part and popup bindings.

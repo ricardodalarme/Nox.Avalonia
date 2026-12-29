@@ -2,8 +2,8 @@
 
 <p align="center">
     <a href="https://www.nuget.org/packages/Nox.Avalonia"><img src="https://img.shields.io/nuget/v/Nox.Avalonia?color=1f72de" alt="Nuget Core"></a>
-    <img src="https://img.shields.io/badge/-%2010.0-blueviolet?color=1f72de&label=NET" alt=".NET 10">
-    <img src="https://img.shields.io/badge/-12.0-blueviolet?label=Avalonia" alt="Avalonia 12">
+    <img src="https://img.shields.io/badge/-%2011.0-blueviolet?color=1f72de&label=NET" alt=".NET 11">
+    <img src="https://img.shields.io/badge/-12.2-blueviolet?label=Avalonia" alt="Avalonia 12">
     <img src="https://img.shields.io/github/license/ricardodalarme/Nox.Avalonia" alt="License">
 </p>
 
@@ -21,10 +21,11 @@
 
 | Package Name                | Description                                        | Target Framework |
 | --------------------------- | -------------------------------------------------- | ---------------- |
-| `Nox.Avalonia`              | Core theme engine & standard controls              | `net10.0`        |
-| `Nox.Avalonia.Dock`         | Theme extension for `Dock.Avalonia`                | `net10.0`        |
-| `Nox.Avalonia.DataGrid`     | Theme extension for `Avalonia.Controls.DataGrid`   | `net10.0`        |
-| `Nox.Avalonia.PropertyGrid` | Theme extension for `bodong.Avalonia.PropertyGrid` | `net10.0`        |
+| `Nox.Avalonia`              | Dark and light theme, tokens, icons and controls   | `net11.0`        |
+| `Nox.Avalonia.Dock`         | Theme extension for `Dock.Avalonia`                | `net11.0`        |
+| `Nox.Avalonia.DataGrid`     | Theme extension for `Avalonia.Controls.DataGrid`   | `net11.0`        |
+| `Nox.Avalonia.PropertyGrid` | Theme extension for `bodong.Avalonia.PropertyGrid` | `net11.0`        |
+| `Nox.Avalonia.Graph`        | Node graph control                                 | `net11.0`        |
 
 ### Getting Started
 
@@ -110,6 +111,45 @@ Add `<pg:NoxPropertyGridTheme />` to `App.axaml`:
     </Application.Styles>
 </Application>
 ```
+
+##### 4. Node graph (`Nox.Avalonia.Graph`)
+
+```bash
+dotnet add package Nox.Avalonia.Graph
+```
+
+```xml
+<StyleInclude Source="avares://Nox.Avalonia.Graph/NoxGraphTheme.axaml" />
+```
+
+```csharp
+var places = GraphLayout.Arrange(nodes, roots: ["start"], graph.Metrics);
+graph.Show(nodes, places);
+graph.NodeSelected += id => graph.Selected = id;
+```
+
+The graph edits nothing: it reports `LinkRequested`, `NodeMoved` and `PortRequested`, and the app shows the result.
+
+---
+
+### Using the theme
+
+Everything below is in the `https://github.com/ricardodalarme/Nox.Avalonia` XML namespace.
+
+| Kind            | Names |
+| --------------- | ----- |
+| Controls        | `Pane`, `Toolbar`, `PageHeader`, `StatusBar`, `Badge`, `ThumbnailItem`, `GroupedList`, `FormRow`, `ResourcePicker`, `RuleBuilder`, `Dialog`, `ZoomCanvas`, `EmptyState`, `Banner`, `Icon` |
+| Button classes  | `primary`, `destructive`, `quiet`, `icon` |
+| List classes    | `flush`, `segmented`, `assets` |
+| Text classes    | `title`, `heading`, `body`, `label`, `caption`, `mono` |
+| Tokens          | `NoxSurface0Brush` to `NoxSurface3Brush`, `NoxTextBrush`, `NoxTextMutedBrush`, `NoxAccentBrush`, `NoxBorderBrush`, `NoxErrorBrush`, ... (all in `Themes/Tokens.axaml`) |
+| Icons           | `NoxIconSave`, `NoxIconUndo`, ... (all in `Themes/Icons.axaml`), drawn with `<nox:Icon Data="{DynamicResource NoxIconSave}" />` |
+
+No control has built-in wording: every label is a property. Keyboard: Ctrl+Tab cycles tabs, F6 cycles the panes, toolbars, tabs and status bar.
+
+Switch between dark and light at run time with `NoxThemeManager.Instance.SetTheme(NoxThemeMode.Light)`.
+
+The gallery in `demo/Nox.Avalonia.Demo` shows every control in every state. `dotnet run --project demo/Nox.Avalonia.Demo -- --screenshots <folder>` renders all its pages without a display.
 
 ### Contributors
 
