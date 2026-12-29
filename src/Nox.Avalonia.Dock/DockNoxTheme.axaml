@@ -1,13 +1,148 @@
-﻿<Styles
-    x:Class="Nox.Avalonia.Dock.DockNoxTheme"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-    xmlns:simple="clr-namespace:Dock.Avalonia.Themes.Simple;assembly=Dock.Avalonia.Themes.Simple">
+<Styles x:Class="Nox.Avalonia.Dock.DockNoxTheme"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:simple="using:Dock.Avalonia.Themes.Simple">
     <Styles.Resources>
         <ResourceDictionary>
+            <x:Double x:Key="DockHeaderHeight">28</x:Double>
+            <x:Double x:Key="DockTabHeight">28</x:Double>
+            <x:Double x:Key="DockCornerRadiusSmall">0</x:Double>
+            <CornerRadius x:Key="DockSelectorOverlayCornerRadius">0</CornerRadius>
+            <CornerRadius x:Key="DockSelectorOverlayItemCornerRadius">0</CornerRadius>
+            <CornerRadius x:Key="DockSelectorOverlayBadgeCornerRadius">0</CornerRadius>
+            <CornerRadius x:Key="DockDragPreviewCornerRadius">0</CornerRadius>
+            <CornerRadius x:Key="DockOverlayCardCornerRadius">0</CornerRadius>
+            <CornerRadius x:Key="DockDialogCornerRadius">0</CornerRadius>
             <ResourceDictionary.ThemeDictionaries>
-                <ResourceInclude x:Key="Default" Source="avares://Nox.Avalonia.Dock/Themes/Dark.axaml" />
-                <ResourceInclude x:Key="Dark" Source="avares://Nox.Avalonia.Dock/Themes/Dark.axaml" />
+                <ResourceDictionary x:Key="Default">
+                    <StaticResource x:Key="DockApplicationAccentBrushLow" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushMed" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushHigh" ResourceKey="NoxAccentHoverBrush" />
+                    <StaticResource x:Key="DockApplicationAccentForegroundBrush" ResourceKey="NoxOnAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushIndicator" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockThemeBorderLowBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockThemeBackgroundBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockThemeAccentBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockThemeForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockThemeControlBackgroundBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockToolChromeIconBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockSurfaceWorkbenchBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockSurfaceSidebarBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockSurfaceEditorBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockSurfacePanelBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockSurfaceHeaderBrush" ResourceKey="NoxSurface3Brush" />
+                    <StaticResource x:Key="DockSurfaceHeaderActiveBrush" ResourceKey="NoxSurface3Brush" />
+                    <StaticResource x:Key="DockBorderSubtleBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockBorderStrongBrush" ResourceKey="NoxBorderStrongBrush" />
+                    <StaticResource x:Key="DockSeparatorBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockSplitterIdleBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockSplitterHoverBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockSplitterDragBrush" ResourceKey="NoxAccentPressedBrush" />
+                    <StaticResource x:Key="DockTabHoverBackgroundBrush" ResourceKey="NoxHoverBrush" />
+                    <StaticResource x:Key="DockTabActiveBackgroundBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockTabActiveIndicatorBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockTabForegroundBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockTabSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockTabActiveForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockTabCloseHoverBackgroundBrush" ResourceKey="NoxPressedBrush" />
+                    <StaticResource x:Key="DockDocumentTabStripBackgroundBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockDocumentTabSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabPointerOverForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabCloseSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabClosePointerOverForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentContentBorderBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockTargetIndicatorBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockChromeButtonForegroundBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockChromeButtonHoverBackgroundBrush" ResourceKey="NoxHoverBrush" />
+                    <StaticResource x:Key="DockChromeButtonPressedBackgroundBrush" ResourceKey="NoxPressedBrush" />
+                    <StaticResource x:Key="DockChromeButtonDangerHoverBrush" ResourceKey="NoxErrorHoverBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <StaticResource x:Key="DockApplicationAccentBrushLow" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushMed" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushHigh" ResourceKey="NoxAccentHoverBrush" />
+                    <StaticResource x:Key="DockApplicationAccentForegroundBrush" ResourceKey="NoxOnAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushIndicator" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockThemeBorderLowBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockThemeBackgroundBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockThemeAccentBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockThemeForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockThemeControlBackgroundBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockToolChromeIconBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockSurfaceWorkbenchBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockSurfaceSidebarBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockSurfaceEditorBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockSurfacePanelBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockSurfaceHeaderBrush" ResourceKey="NoxSurface3Brush" />
+                    <StaticResource x:Key="DockSurfaceHeaderActiveBrush" ResourceKey="NoxSurface3Brush" />
+                    <StaticResource x:Key="DockBorderSubtleBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockBorderStrongBrush" ResourceKey="NoxBorderStrongBrush" />
+                    <StaticResource x:Key="DockSeparatorBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockSplitterIdleBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockSplitterHoverBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockSplitterDragBrush" ResourceKey="NoxAccentPressedBrush" />
+                    <StaticResource x:Key="DockTabHoverBackgroundBrush" ResourceKey="NoxHoverBrush" />
+                    <StaticResource x:Key="DockTabActiveBackgroundBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockTabActiveIndicatorBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockTabForegroundBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockTabSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockTabActiveForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockTabCloseHoverBackgroundBrush" ResourceKey="NoxPressedBrush" />
+                    <StaticResource x:Key="DockDocumentTabStripBackgroundBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockDocumentTabSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabPointerOverForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabCloseSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabClosePointerOverForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentContentBorderBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockTargetIndicatorBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockChromeButtonForegroundBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockChromeButtonHoverBackgroundBrush" ResourceKey="NoxHoverBrush" />
+                    <StaticResource x:Key="DockChromeButtonPressedBackgroundBrush" ResourceKey="NoxPressedBrush" />
+                    <StaticResource x:Key="DockChromeButtonDangerHoverBrush" ResourceKey="NoxErrorHoverBrush" />
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Light">
+                    <StaticResource x:Key="DockApplicationAccentBrushLow" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushMed" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushHigh" ResourceKey="NoxAccentHoverBrush" />
+                    <StaticResource x:Key="DockApplicationAccentForegroundBrush" ResourceKey="NoxOnAccentBrush" />
+                    <StaticResource x:Key="DockApplicationAccentBrushIndicator" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockThemeBorderLowBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockThemeBackgroundBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockThemeAccentBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockThemeForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockThemeControlBackgroundBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockToolChromeIconBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockSurfaceWorkbenchBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockSurfaceSidebarBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockSurfaceEditorBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockSurfacePanelBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockSurfaceHeaderBrush" ResourceKey="NoxSurface3Brush" />
+                    <StaticResource x:Key="DockSurfaceHeaderActiveBrush" ResourceKey="NoxSurface3Brush" />
+                    <StaticResource x:Key="DockBorderSubtleBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockBorderStrongBrush" ResourceKey="NoxBorderStrongBrush" />
+                    <StaticResource x:Key="DockSeparatorBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockSplitterIdleBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockSplitterHoverBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockSplitterDragBrush" ResourceKey="NoxAccentPressedBrush" />
+                    <StaticResource x:Key="DockTabHoverBackgroundBrush" ResourceKey="NoxHoverBrush" />
+                    <StaticResource x:Key="DockTabActiveBackgroundBrush" ResourceKey="NoxSurface1Brush" />
+                    <StaticResource x:Key="DockTabActiveIndicatorBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockTabForegroundBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockTabSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockTabActiveForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockTabCloseHoverBackgroundBrush" ResourceKey="NoxPressedBrush" />
+                    <StaticResource x:Key="DockDocumentTabStripBackgroundBrush" ResourceKey="NoxSurface2Brush" />
+                    <StaticResource x:Key="DockDocumentTabSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabPointerOverForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabCloseSelectedForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentTabClosePointerOverForegroundBrush" ResourceKey="NoxTextBrush" />
+                    <StaticResource x:Key="DockDocumentContentBorderBrush" ResourceKey="NoxBorderSubtleBrush" />
+                    <StaticResource x:Key="DockTargetIndicatorBrush" ResourceKey="NoxAccentBrush" />
+                    <StaticResource x:Key="DockChromeButtonForegroundBrush" ResourceKey="NoxTextMutedBrush" />
+                    <StaticResource x:Key="DockChromeButtonHoverBackgroundBrush" ResourceKey="NoxHoverBrush" />
+                    <StaticResource x:Key="DockChromeButtonPressedBackgroundBrush" ResourceKey="NoxPressedBrush" />
+                    <StaticResource x:Key="DockChromeButtonDangerHoverBrush" ResourceKey="NoxErrorHoverBrush" />
+                </ResourceDictionary>
             </ResourceDictionary.ThemeDictionaries>
         </ResourceDictionary>
     </Styles.Resources>
