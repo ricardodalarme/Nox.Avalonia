@@ -1,0 +1,96 @@
+﻿<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:nox="using:Nox.Avalonia"
+                    xmlns:local="using:Nox.Avalonia.PropertyGrid">
+
+    <GridLength x:Key="NoxTableActionWidth">26</GridLength>
+
+    <!-- the options button keeps its menu and swaps its picture for an icon -->
+    <ControlTheme x:Key="NoxPropertyGridOptions" TargetType="Button">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Width" Value="{DynamicResource NoxControlHeight}" />
+        <Setter Property="Height" Value="{DynamicResource NoxControlHeight}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}">
+                    <nox:Icon HorizontalAlignment="Center" VerticalAlignment="Center" Data="{DynamicResource NoxIconChevronDown}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NoxPropertyGridIconButton" TargetType="Button" BasedOn="{StaticResource NoxPropertyGridOptions}">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Background="{TemplateBinding Background}">
+                    <nox:Icon HorizontalAlignment="Center" VerticalAlignment="Center" Data="{TemplateBinding Tag}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme x:Key="NoxPropertyGridCategoryHeader" TargetType="ToggleButton">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface3Brush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border Height="{DynamicResource NoxCategoryHeight}" Padding="{DynamicResource NoxHeaderPadding}" Background="{TemplateBinding Background}">
+                    <DockPanel>
+                        <nox:Icon Name="chevron"
+                                  DockPanel.Dock="Left"
+                                  Size="12"
+                                  Margin="{DynamicResource NoxColumnGapRight}"
+                                  Data="{DynamicResource NoxIconChevronRight}" />
+                        <ContentPresenter Name="PART_ContentPresenter"
+                                          VerticalAlignment="Center"
+                                          Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </DockPanel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+        <Style Selector="^:checked /template/ nox|Icon#chevron">
+            <Setter Property="Data" Value="{DynamicResource NoxIconChevronDown}" />
+        </Style>
+        <Style Selector="^:pointerover">
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- the grid gives its categories a margin of 2 that no style can undo -->
+    <ControlTheme x:Key="NoxPropertyGridCategory" TargetType="Expander">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DockPanel Margin="-2,-2,-2,-1">
+                    <ToggleButton Name="ExpanderHeader"
+                                  DockPanel.Dock="Top"
+                                  HorizontalAlignment="Stretch"
+                                  FontWeight="SemiBold"
+                                  Theme="{StaticResource NoxPropertyGridCategoryHeader}"
+                                  Content="{TemplateBinding Header}"
+                                  ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                  IsChecked="{TemplateBinding IsExpanded,
+                                                              Mode=TwoWay}" />
+                    <ContentPresenter Name="PART_ContentPresenter"
+                                      IsVisible="{TemplateBinding IsExpanded}"
+                                      Content="{TemplateBinding Content}"
+                                      ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </DockPanel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <ControlTheme x:Key="{x:Type local:TableEditor}" TargetType="local:TableEditor">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+</ResourceDictionary>

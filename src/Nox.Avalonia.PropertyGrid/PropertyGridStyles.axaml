@@ -1,0 +1,135 @@
+﻿<Styles x:Class="Nox.Avalonia.PropertyGrid.PropertyGridStyles"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:nox="using:Nox.Avalonia"
+        xmlns:pg="using:Avalonia.PropertyGrid.Controls"
+        xmlns:pgl="using:Avalonia.PropertyGrid.Localization"
+        xmlns:pgu="using:Avalonia.PropertyGrid.Utils">
+
+    <Style Selector="pg|PropertyGrid">
+        <Setter Property="IsQuickFilterVisible" Value="False" />
+        <Setter Property="IsTitleVisible" Value="False" />
+        <Setter Property="Background" Value="{DynamicResource NoxSurface2Brush}" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+    </Style>
+
+    <!-- search -->
+    <Style Selector="pg|PropertyGrid Grid#InternalHeaderGrid">
+        <Setter Property="Margin" Value="{DynamicResource NoxFormPadding}" />
+    </Style>
+    <Style Selector="pg|PropertyGrid Button#OptionsButton">
+        <Setter Property="Theme" Value="{DynamicResource NoxPropertyGridOptions}" />
+        <Setter Property="Margin" Value="{DynamicResource NoxLabelGap}" />
+    </Style>
+
+    <!-- categories -->
+    <Style Selector="pg|PropertyGrid Grid#PropertiesGrid Expander">
+        <Setter Property="Theme" Value="{DynamicResource NoxPropertyGridCategory}" />
+    </Style>
+
+    <!-- rows -->
+    <Style Selector="pg|PropertyGrid Expander Grid &gt; TextBlock">
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextMutedBrush}" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="pg|PropertyGrid GridSplitter">
+        <Setter Property="Background" Value="{DynamicResource NoxBorderSubtleBrush}" />
+    </Style>
+
+    <!-- editors have no border until they are hovered or focused -->
+    <Style Selector="pg|PropertyGrid Grid#PropertiesGrid :is(TextBox):not(:focus):not(:pointerover):not(:error)">
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="pg|PropertyGrid Grid#PropertiesGrid ComboBox:not(:focus):not(:pointerover):not(:error)">
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="pg|PropertyGrid Grid#PropertiesGrid NumericUpDown:not(:focus-within):not(:pointerover):not(:error)">
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="pg|PropertyGrid Grid#PropertiesGrid :is(TextBox)">
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+    </Style>
+    <Style Selector="pg|PropertyGrid Grid#PropertiesGrid ComboBox">
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+    </Style>
+
+    <!-- composite editors -->
+    <Style Selector="pg|ButtonEdit">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DataValidationErrors>
+                    <DockPanel>
+                        <Button x:Name="BrowserButton"
+                                DockPanel.Dock="Right"
+                                Classes="icon"
+                                Command="{TemplateBinding ButtonClickedCommand}"
+                                IsEnabled="{Binding !IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}"
+                                Content="…" />
+                        <TextBox x:Name="TextEdit"
+                                 IsReadOnly="{TemplateBinding IsReadOnly}"
+                                 PlaceholderText="{TemplateBinding Watermark}"
+                                 Text="{Binding Text, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" />
+                    </DockPanel>
+                </DataValidationErrors>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <!-- the list editors bind to internal members, so they keep their templates and get new buttons -->
+    <Style Selector="pg|ListEdit /template/ Border">
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="{DynamicResource NoxCornerRadius}" />
+    </Style>
+    <Style Selector="pg|ListEdit /template/ Button#NewElement">
+        <Setter Property="Theme" Value="{DynamicResource NoxPropertyGridIconButton}" />
+        <Setter Property="Tag" Value="{DynamicResource NoxIconAdd}" />
+    </Style>
+    <Style Selector="pg|ListEdit /template/ Button#ClearElements">
+        <Setter Property="Theme" Value="{DynamicResource NoxPropertyGridIconButton}" />
+        <Setter Property="Tag" Value="{DynamicResource NoxIconClose}" />
+    </Style>
+    <Style Selector="pg|ListElementEdit /template/ Button#InsertButton">
+        <Setter Property="Theme" Value="{DynamicResource NoxPropertyGridIconButton}" />
+        <Setter Property="Tag" Value="{DynamicResource NoxIconAdd}" />
+    </Style>
+    <Style Selector="pg|ListElementEdit /template/ Button#RemoveButton">
+        <Setter Property="Theme" Value="{DynamicResource NoxPropertyGridIconButton}" />
+        <Setter Property="Tag" Value="{DynamicResource NoxIconClose}" />
+    </Style>
+
+    <Style Selector="pg|TrackableEdit">
+        <Style.Resources>
+            <pg:DoubleToDecimalConverter x:Key="DoubleToDecimal" />
+        </Style.Resources>
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DataValidationErrors>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <pg:PreviewableSlider x:Name="slider"
+                                              VerticalAlignment="Center"
+                                              Margin="{DynamicResource NoxColumnGapRight}"
+                                              Minimum="{Binding Minimum, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Maximum="{Binding Maximum, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                              IsEnabled="{Binding !IsReadOnly, RelativeSource={RelativeSource TemplatedParent}}" />
+                        <NumericUpDown Grid.Column="1"
+                                       Width="{DynamicResource NoxFormLabelWidth}"
+                                       ShowButtonSpinner="{TemplateBinding ShowButtonSpinner}"
+                                       AllowSpin="{TemplateBinding AllowSpin}"
+                                       IsReadOnly="{TemplateBinding IsReadOnly}"
+                                       FormatString="{TemplateBinding FormatString}"
+                                       Minimum="{Binding Minimum, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DoubleToDecimal}}"
+                                       Maximum="{Binding Maximum, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DoubleToDecimal}}"
+                                       Increment="{Binding Increment, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DoubleToDecimal}}"
+                                       Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Converter={StaticResource DoubleToDecimal}, Mode=TwoWay}" />
+                    </Grid>
+                </DataValidationErrors>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+</Styles>

@@ -1,41 +1,28 @@
-using System;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
-using Avalonia.Media;
+using Avalonia.PropertyGrid.Services;
 using Avalonia.Styling;
+using PropertyGridControl = Avalonia.PropertyGrid.Controls.PropertyGrid;
 
 namespace Nox.Avalonia.PropertyGrid;
 
+/// <summary>The Nox look of the property grid. Add it after <see cref="NoxTheme"/>.</summary>
 public class NoxPropertyGridTheme : Styles
 {
     static NoxPropertyGridTheme()
     {
-        Control.LoadedEvent.AddClassHandler<global::Avalonia.PropertyGrid.Controls.PropertyGrid>((pg, e) =>
+        CellEditFactoryService.Default.AddFactory(new TableCellEditFactory());
+
+        // The grid declares styles of its own, which win over the application's. Ours go after them.
+        Control.LoadedEvent.AddClassHandler<PropertyGridControl>(static (grid, _) =>
         {
-            ApplyHeaderFontFix(pg);
+            if (!grid.Styles.OfType<PropertyGridStyles>().Any())
+            {
+                grid.Styles.Add(new PropertyGridStyles());
+                PropertyGridBehaviors.Attach(grid);
+            }
         });
     }
 
-    public NoxPropertyGridTheme(IServiceProvider? sp = null)
-    {
-        AvaloniaXamlLoader.Load(sp, this);
-    }
-
-    private static void ApplyHeaderFontFix(global::Avalonia.PropertyGrid.Controls.PropertyGrid pg)
-    {
-        var columnName = pg.FindControl<TextBlock>("ColumnName");
-        if (columnName != null)
-        {
-            columnName.FontSize = 12;
-            columnName.FontWeight = FontWeight.SemiBold;
-        }
-
-        var columnProperties = pg.FindControl<TextBlock>("ColumnProperties");
-        if (columnProperties != null)
-        {
-            columnProperties.FontSize = 12;
-            columnProperties.FontWeight = FontWeight.SemiBold;
-        }
-    }
+    public NoxPropertyGridTheme(IServiceProvider? sp = null) => AvaloniaXamlLoader.Load(sp, this);
 }

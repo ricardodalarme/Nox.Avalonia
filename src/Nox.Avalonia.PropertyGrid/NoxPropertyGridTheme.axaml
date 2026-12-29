@@ -1,22 +1,43 @@
-<Styles
-    x:Class="Nox.Avalonia.PropertyGrid.NoxPropertyGridTheme"
-    xmlns="https://github.com/avaloniaui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<Styles x:Class="Nox.Avalonia.PropertyGrid.NoxPropertyGridTheme"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:Nox.Avalonia.PropertyGrid">
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/Colours/BaseDarkTheme.axaml" />
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/ControlStyles/ButtonSpinner.axaml" />
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/ControlStyles/NumericUpDown.axaml" />
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/ControlStyles/ComboBox.axaml" />
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/ControlStyles/ComboBoxItem.axaml" />
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/ControlStyles/TextBox.axaml" />
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/ControlStyles/Button.axaml" />
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/ControlStyles/CheckBox.axaml" />
-                <ResourceInclude Source="avares://Nox.Avalonia/Themes/ControlStyles/Slider.axaml" />
+                <ResourceInclude Source="avares://Nox.Avalonia.PropertyGrid/TableEditor.axaml" />
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>
 
-    <StyleInclude Source="avares://Nox.Avalonia.PropertyGrid/Themes/Controls/_index.axaml" />
+    <Style Selector="local|TableEditor Grid.row">
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="local|TableEditor Grid.row:pointerover">
+        <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
+    </Style>
+    <Style Selector="local|TableEditor Grid.row:focus-within">
+        <Setter Property="Background" Value="{DynamicResource NoxSelectionBrush}" />
+    </Style>
+    <Style Selector="local|TableEditor Grid.header">
+        <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />
+        <Setter Property="Background" Value="{DynamicResource NoxSurface3Brush}" />
+    </Style>
+    <Style Selector="local|TableEditor Grid.header &gt; TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Margin" Value="{DynamicResource NoxListRowPadding}" />
+    </Style>
+    <Style Selector="local|TableEditor TextBox.cell:not(:focus):not(:error)">
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <Style Selector="local|TableEditor ComboBox.cell:not(:focus):not(:pointerover):not(:error)">
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+    <!-- a cell that is not being edited looks plain, not read-only -->
+    <Style Selector="local|TableEditor TextBox.cell /template/ Rectangle#dashes">
+        <Setter Property="IsVisible" Value="False" />
+    </Style>
 </Styles>
