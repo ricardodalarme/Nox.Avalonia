@@ -2,10 +2,14 @@
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:nox="using:Nox.Avalonia"
+             xmlns:pg="using:Nox.Avalonia.PropertyGrid"
+             xmlns:dg="using:Nox.Avalonia.DataGrid"
              RequestedThemeVariant="Dark">
     <Application.Styles>
         <nox:NoxTheme />
         <StyleInclude Source="avares://Nox.Avalonia.Graph/NoxGraphTheme.axaml" />
+        <pg:NoxPropertyGridTheme />
+        <dg:NoxDataGridTheme />
         <StyleInclude Source="/Gallery.axaml" />
     </Application.Styles>
 </Application>

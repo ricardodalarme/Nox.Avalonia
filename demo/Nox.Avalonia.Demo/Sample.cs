@@ -31,6 +31,8 @@ public sealed class Sample : INotifyDataErrorInfo
 
     public string StackSize => "120";
 
+    public Item Item { get; } = new();
+
     public System.Collections.IEnumerable GetErrors(string? propertyName) =>
         propertyName == nameof(StackSize) ? new[] { "Stack size must be a whole number from 1 to 99." } : Array.Empty<string>();
 

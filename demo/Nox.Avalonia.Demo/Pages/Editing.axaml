@@ -3,9 +3,29 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:nox="using:Nox.Avalonia"
              xmlns:demo="using:Nox.Avalonia.Demo"
+             xmlns:pg="using:Avalonia.PropertyGrid.Controls"
+             xmlns:noxpg="using:Nox.Avalonia.PropertyGrid"
              x:DataType="demo:Sample">
     <ScrollViewer>
         <WrapPanel Margin="12">
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Property grid" />
+                    <pg:PropertyGrid Height="520" DataContext="{Binding Item}" noxpg:PropertyGridBehaviors.SearchHint="Filter properties" />
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="DataGrid" />
+                    <DataGrid Height="140" ItemsSource="{Binding Item.Bonuses}" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Stat" Width="*" Binding="{Binding Stat, DataType=demo:Bonus}" />
+                            <DataGridTextColumn Header="Type" Binding="{Binding Type, DataType=demo:Bonus}" />
+                            <DataGridTextColumn Header="Value" Binding="{Binding Value, DataType=demo:Bonus}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Border>
             <Border Classes="card" Width="500">
                 <StackPanel>
                     <TextBlock Classes="heading" Text="Form row" />

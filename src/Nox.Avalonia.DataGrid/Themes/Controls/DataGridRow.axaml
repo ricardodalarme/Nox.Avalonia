@@ -3,20 +3,19 @@
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Template">
             <ControlTemplate TargetType="DataGridRow">
-                <Border
-                    Name="RowBorder"
-                    Background="{TemplateBinding Background}"
-                    BorderBrush="{TemplateBinding BorderBrush}"
-                    BorderThickness="{TemplateBinding BorderThickness}">
+                <Border Name="RowBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}">
                     <DataGridCellsPresenter Name="PART_CellsPresenter" />
                 </Border>
             </ControlTemplate>
         </Setter>
         <Style Selector="^:pointerover">
-            <Setter Property="Background" Value="{DynamicResource DataGrid.CellItem.MouseOver.Background}" />
+            <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />
         </Style>
         <Style Selector="^:selected">
-            <Setter Property="Background" Value="{DynamicResource DataGrid.Row.Selected.Background}" />
+            <Setter Property="Background" Value="{DynamicResource NoxSelectionBrush}" />
         </Style>
     </ControlTheme>
 </ResourceDictionary>
