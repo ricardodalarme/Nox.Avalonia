@@ -145,6 +145,28 @@
                     </nox:StatusBar>
                 </StackPanel>
             </Border>
+            <Border Classes="card" Width="1012">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Module layout" />
+                    <nox:ModuleLayout Height="260" LeftWidth="200" RightWidth="220" BottomHeight="80">
+                        <nox:ModuleLayout.Left>
+                            <nox:Pane Header="List" />
+                        </nox:ModuleLayout.Left>
+                        <nox:ModuleLayout.Right>
+                            <nox:Pane Header="Inspector" />
+                        </nox:ModuleLayout.Right>
+                        <nox:ModuleLayout.Bottom>
+                            <nox:Pane Header="Problems" />
+                        </nox:ModuleLayout.Bottom>
+                        <nox:ZoomCanvas Title="Workspace" ShowGrid="True" IsGridOnTop="True">
+                            <nox:ZoomCanvas.Actions>
+                                <Button Classes="quiet" Content="Grid" />
+                            </nox:ZoomCanvas.Actions>
+                            <Border Width="220" Height="88" Background="{DynamicResource NoxSurface3Brush}" />
+                        </nox:ZoomCanvas>
+                    </nox:ModuleLayout>
+                </StackPanel>
+            </Border>
         </WrapPanel>
     </ScrollViewer>
 </UserControl>

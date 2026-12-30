@@ -138,7 +138,7 @@ Everything below is in the `https://github.com/ricardodalarme/Nox.Avalonia` XML 
 
 | Kind            | Names |
 | --------------- | ----- |
-| Controls        | `Pane`, `Toolbar`, `PageHeader`, `StatusBar`, `Badge`, `ThumbnailItem`, `GroupedList`, `FormRow`, `ResourcePicker`, `RuleBuilder`, `Dialog`, `ZoomCanvas`, `EmptyState`, `Banner`, `Icon` |
+| Controls        | `Pane`, `Toolbar`, `PageHeader`, `StatusBar`, `Badge`, `ThumbnailItem`, `GroupedList`, `FormRow`, `ResourcePicker`, `RuleBuilder`, `Dialog`, `ZoomCanvas`, `ModuleLayout`, `EmptyState`, `Banner`, `Icon` |
 | Button classes  | `primary`, `destructive`, `quiet`, `icon` |
 | List classes    | `flush`, `segmented`, `assets` |
 | Text classes    | `title`, `heading`, `body`, `label`, `caption`, `mono` |

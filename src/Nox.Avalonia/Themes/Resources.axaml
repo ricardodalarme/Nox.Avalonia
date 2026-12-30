@@ -27,6 +27,7 @@
         <MergeResourceInclude Source="Controls/Menu.axaml" />
         <MergeResourceInclude Source="Controls/MenuFlyoutPresenter.axaml" />
         <MergeResourceInclude Source="Controls/MenuItem.axaml" />
+        <MergeResourceInclude Source="Controls/ModuleLayout.axaml" />
         <MergeResourceInclude Source="Controls/NumericUpDown.axaml" />
         <MergeResourceInclude Source="Controls/PageHeader.axaml" />
         <MergeResourceInclude Source="Controls/Pane.axaml" />
