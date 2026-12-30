@@ -33,6 +33,8 @@
                                  Text="{TemplateBinding Text}"
                                  TextAlignment="{TemplateBinding TextAlignment}"
                                  PlaceholderText="{TemplateBinding PlaceholderText}"
+                                 InnerLeftContent="{TemplateBinding InnerLeftContent}"
+                                 InnerRightContent="{TemplateBinding InnerRightContent}"
                                  IsReadOnly="{TemplateBinding IsReadOnly}"
                                  HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
                                  VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}" />
