@@ -25,5 +25,8 @@ jobs:
       - name: Build Solution (Release)
         run: dotnet build Nox.slnx -c Release --no-restore
 
+      - name: Test
+        run: dotnet test --solution Nox.slnx -c Release --no-build
+
       - name: Verify NuGet Packaging
         run: dotnet pack Nox.slnx -c Release --no-build -o ./artifacts/nupkgs

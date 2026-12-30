@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <Description>Track timeline control in the Nox theme: clips on tracks, zoom, scrubbing, transport and editing.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Nox.Avalonia\Nox.Avalonia.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Nox.Avalonia.Timeline.Tests" />
+    </ItemGroup>
+</Project>

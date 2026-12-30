@@ -40,6 +40,9 @@
             <TabItem Header="Graph">
                 <pages:GraphPage />
             </TabItem>
+            <TabItem Header="Timeline">
+                <pages:TimelinePage />
+            </TabItem>
         </TabControl>
     </DockPanel>
 </Window>

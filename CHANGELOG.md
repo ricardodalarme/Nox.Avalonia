@@ -2,6 +2,11 @@
 
 ## Next
 
+### Added
+
+- `Nox.Avalonia.Timeline`: a `TimelineView` with tracks and clips, zoom, scrubbing, a transport bar,
+  and editing by pointer and keyboard.
+
 ### Fixed
 
 - The last option of a segmented list keeps its right border.

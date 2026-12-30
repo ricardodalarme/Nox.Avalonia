@@ -3,6 +3,9 @@
         <Project Path="demo/Nox.Avalonia.Demo/Nox.Avalonia.Demo.csproj" />
         <Project Path="demo/Nox.Avalonia.Dock.Demo/Nox.Avalonia.Dock.Demo.csproj" />
     </Folder>
+    <Folder Name="/Tests/">
+        <Project Path="tests/Nox.Avalonia.Timeline.Tests/Nox.Avalonia.Timeline.Tests.csproj" />
+    </Folder>
     <Folder Name="/Solution Items/">
         <File Path="Directory.Build.props" />
         <File Path="Directory.Packages.props" />
@@ -11,6 +14,7 @@
         <File Path="LICENSE" />
     </Folder>
     <Project Path="src/Nox.Avalonia/Nox.Avalonia.csproj" />
+    <Project Path="src/Nox.Avalonia.Timeline/Nox.Avalonia.Timeline.csproj" />
     <Project Path="src/Nox.Avalonia.ColorPicker/Nox.Avalonia.ColorPicker.csproj" />
     <Project Path="src/Nox.Avalonia.DataGrid/Nox.Avalonia.DataGrid.csproj" />
     <Project Path="src/Nox.Avalonia.Dock/Nox.Avalonia.Dock.csproj" />

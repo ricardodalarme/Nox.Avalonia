@@ -1,0 +1,40 @@
+﻿<UserControl x:Class="Nox.Avalonia.Demo.Pages.TimelinePage"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:demo="using:Nox.Avalonia.Demo"
+             xmlns:t="using:Nox.Avalonia.Timeline"
+             x:DataType="demo:TimelineSample">
+    <UserControl.DataContext>
+        <demo:TimelineSample />
+    </UserControl.DataContext>
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top"
+                   Classes="caption"
+                   Text="Drag to move, drag an edge to resize, Ctrl+wheel to zoom. Space plays, arrows move the focused clip."
+                   TextWrapping="Wrap" />
+        <t:TimelineView DockPanel.Dock="Bottom"
+                        Height="300"
+                        AddCommand="{Binding Add}"
+                        AddTextFormat="Add to {0}"
+                        AutomationProperties.Name="Cutscene timeline"
+                        ChangeCommand="{Binding Change}"
+                        DeleteCommand="{Binding Delete}"
+                        DeleteText="Delete"
+                        DuplicateCommand="{Binding Duplicate}"
+                        DuplicateText="Duplicate"
+                        Duration="{Binding Duration}"
+                        FitText="Fit"
+                        IsLooping="{Binding IsLooping}"
+                        IsPlaying="{Binding IsPlaying}"
+                        ItemsSource="{Binding Tracks}"
+                        LoopText="Loop"
+                        PauseText="Pause"
+                        PlayText="Play"
+                        Position="{Binding Position}"
+                        SelectedClip="{Binding Selected}"
+                        StopText="Stop"
+                        ZoomInText="Zoom in"
+                        ZoomOutText="Zoom out" />
+        <Panel />
+    </DockPanel>
+</UserControl>

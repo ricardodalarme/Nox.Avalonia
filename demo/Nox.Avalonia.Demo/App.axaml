@@ -5,12 +5,14 @@
              xmlns:pg="using:Nox.Avalonia.PropertyGrid"
              xmlns:dg="using:Nox.Avalonia.DataGrid"
              xmlns:cp="using:Nox.Avalonia.ColorPicker"
+             xmlns:t="using:Nox.Avalonia.Timeline"
              RequestedThemeVariant="Dark">
     <Application.Styles>
         <nox:NoxTheme />
         <StyleInclude Source="avares://Nox.Avalonia.Graph/NoxGraphTheme.axaml" />
         <cp:NoxColorPickerTheme />
         <pg:NoxPropertyGridTheme />
+        <t:NoxTimelineTheme />
         <dg:NoxDataGridTheme />
         <StyleInclude Source="/Gallery.axaml" />
     </Application.Styles>

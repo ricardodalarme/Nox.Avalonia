@@ -1,0 +1,267 @@
+﻿<Styles x:Class="Nox.Avalonia.Timeline.NoxTimelineTheme"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:nox="using:Nox.Avalonia"
+        xmlns:t="using:Nox.Avalonia.Timeline">
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <x:Double x:Key="NoxTimelineLaneHeight">22</x:Double>
+            <x:Double x:Key="NoxTimelineRulerHeight">22</x:Double>
+            <x:Double x:Key="NoxTimelineNameWidth">96</x:Double>
+            <x:Double x:Key="NoxTimelineMinBlockWidth">10</x:Double>
+            <x:Double x:Key="NoxTimelineGripWidth">3</x:Double>
+            <StreamGeometry x:Key="NoxIconPause">M5 3v10 M11 3v10</StreamGeometry>
+            <StreamGeometry x:Key="NoxIconLoop">M3 8V5h9 M10 3l2 2l-2 2 M13 8v3H4 M6 9l-2 2l2 2</StreamGeometry>
+            <StreamGeometry x:Key="NoxIconFit">M2 3v10 M14 3v10 M4.5 8h7 M6.5 6l-2 2l2 2 M9.5 6l2 2l-2 2</StreamGeometry>
+
+            <ControlTheme x:Key="{x:Type t:TimelineClipView}" TargetType="t:TimelineClipView">
+                <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+                <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeCaption}" />
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <!-- painted, so that a label beside its block takes the pointer too -->
+                        <DockPanel Background="Transparent" LastChildFill="False">
+                            <Panel Name="block" DockPanel.Dock="Left" Width="{TemplateBinding BlockWidth}">
+                                <Rectangle Name="outline" Fill="{DynamicResource NoxSurface3Brush}" StrokeThickness="1" />
+                                <TextBlock Name="inside"
+                                           Margin="{TemplateBinding LabelMargin}"
+                                           VerticalAlignment="Center"
+                                           Text="{TemplateBinding Label}"
+                                           TextTrimming="CharacterEllipsis" />
+                                <Border Name="start"
+                                        Width="{DynamicResource NoxTimelineGripWidth}"
+                                        Margin="1,3"
+                                        HorizontalAlignment="Left"
+                                        Background="{DynamicResource NoxTextMutedBrush}"
+                                        Cursor="SizeWestEast"
+                                        IsVisible="False" />
+                                <Border Name="end"
+                                        Width="{DynamicResource NoxTimelineGripWidth}"
+                                        Margin="1,3"
+                                        HorizontalAlignment="Right"
+                                        Background="{DynamicResource NoxTextMutedBrush}"
+                                        Cursor="SizeWestEast"
+                                        IsVisible="False" />
+                            </Panel>
+                            <TextBlock Name="outside"
+                                       Margin="4,0,0,0"
+                                       VerticalAlignment="Center"
+                                       IsVisible="False"
+                                       Text="{TemplateBinding Label}" />
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter>
+                <Style Selector="^:movable /template/ Panel#block">
+                    <Setter Property="Cursor" Value="SizeAll" />
+                </Style>
+                <Style Selector="^:outside">
+                    <Style Selector="^ /template/ TextBlock#inside">
+                        <Setter Property="IsVisible" Value="False" />
+                    </Style>
+                    <Style Selector="^ /template/ TextBlock#outside">
+                        <Setter Property="IsVisible" Value="True" />
+                    </Style>
+                </Style>
+                <Style Selector="^:neutral /template/ Rectangle#outline">
+                    <Setter Property="Stroke" Value="{DynamicResource NoxBorderStrongBrush}" />
+                </Style>
+                <Style Selector="^:neutral:instant /template/ Rectangle#outline">
+                    <Setter Property="Fill" Value="{DynamicResource NoxBorderStrongBrush}" />
+                </Style>
+                <Style Selector="^:accent /template/ Rectangle#outline">
+                    <Setter Property="Stroke" Value="{DynamicResource NoxAccentBrush}" />
+                </Style>
+                <Style Selector="^:accent:instant /template/ Rectangle#outline">
+                    <Setter Property="Fill" Value="{DynamicResource NoxAccentBrush}" />
+                </Style>
+                <Style Selector="^:success /template/ Rectangle#outline">
+                    <Setter Property="Stroke" Value="{DynamicResource NoxSuccessBrush}" />
+                </Style>
+                <Style Selector="^:success:instant /template/ Rectangle#outline">
+                    <Setter Property="Fill" Value="{DynamicResource NoxSuccessBrush}" />
+                </Style>
+                <Style Selector="^:warning /template/ Rectangle#outline">
+                    <Setter Property="Stroke" Value="{DynamicResource NoxWarningBrush}" />
+                </Style>
+                <Style Selector="^:warning:instant /template/ Rectangle#outline">
+                    <Setter Property="Fill" Value="{DynamicResource NoxWarningBrush}" />
+                </Style>
+                <Style Selector="^:error /template/ Rectangle#outline">
+                    <Setter Property="Stroke" Value="{DynamicResource NoxErrorBrush}" />
+                </Style>
+                <Style Selector="^:error:instant /template/ Rectangle#outline">
+                    <Setter Property="Fill" Value="{DynamicResource NoxErrorBrush}" />
+                </Style>
+                <!-- states differ in shape as well as color: a fill, grips, a dash, a weight -->
+                <Style Selector="^:pointerover /template/ Rectangle#outline">
+                    <Setter Property="Fill" Value="{DynamicResource NoxHoverBrush}" />
+                </Style>
+                <Style Selector="^:pointerover:start-grip /template/ Border#start">
+                    <Setter Property="IsVisible" Value="True" />
+                </Style>
+                <Style Selector="^:pointerover:end-grip /template/ Border#end">
+                    <Setter Property="IsVisible" Value="True" />
+                </Style>
+                <Style Selector="^:fixed /template/ Rectangle#outline">
+                    <Setter Property="StrokeDashArray" Value="{DynamicResource NoxDashArray}" />
+                </Style>
+                <Style Selector="^:selected">
+                    <Setter Property="FontWeight" Value="SemiBold" />
+                    <Style Selector="^ /template/ Rectangle#outline">
+                        <Setter Property="Fill" Value="{DynamicResource NoxSelectionBrush}" />
+                        <Setter Property="StrokeThickness" Value="2" />
+                    </Style>
+                </Style>
+                <Style Selector="^:disabled">
+                    <Setter Property="Foreground" Value="{DynamicResource NoxTextDisabledBrush}" />
+                    <Style Selector="^ /template/ Rectangle#outline">
+                        <Setter Property="StrokeDashArray" Value="1,2" />
+                        <Setter Property="Opacity" Value="0.5" />
+                    </Style>
+                </Style>
+            </ControlTheme>
+
+            <ControlTheme x:Key="{x:Type t:TimelineView}" TargetType="t:TimelineView">
+                <Setter Property="Background" Value="{DynamicResource NoxSurface1Brush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+                <Setter Property="BorderThickness" Value="{DynamicResource NoxBorderThickness}" />
+                <Setter Property="Foreground" Value="{DynamicResource NoxTextBrush}" />
+                <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeCaption}" />
+                <Setter Property="NameWidth" Value="{DynamicResource NoxTimelineNameWidth}" />
+                <Setter Property="LaneHeight" Value="{DynamicResource NoxTimelineLaneHeight}" />
+                <Setter Property="MinBlockWidth" Value="{DynamicResource NoxTimelineMinBlockWidth}" />
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <DockPanel>
+                                <Border DockPanel.Dock="Top" Classes="bar" IsVisible="{TemplateBinding ShowTransport}">
+                                    <DockPanel>
+                                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                            <Button Name="PART_ZoomOut"
+                                                    Classes="icon"
+                                                    AutomationProperties.Name="{TemplateBinding ZoomOutText}"
+                                                    ToolTip.Tip="{TemplateBinding ZoomOutText}">
+                                                <nox:Icon Data="{DynamicResource NoxIconRemove}" />
+                                            </Button>
+                                            <Button Name="PART_ZoomIn"
+                                                    Classes="icon"
+                                                    AutomationProperties.Name="{TemplateBinding ZoomInText}"
+                                                    ToolTip.Tip="{TemplateBinding ZoomInText}">
+                                                <nox:Icon Data="{DynamicResource NoxIconAdd}" />
+                                            </Button>
+                                            <Button Name="PART_Fit"
+                                                    Classes="icon"
+                                                    AutomationProperties.Name="{TemplateBinding FitText}"
+                                                    ToolTip.Tip="{TemplateBinding FitText}">
+                                                <nox:Icon Data="{DynamicResource NoxIconFit}" />
+                                            </Button>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button Name="PART_Play" Classes="icon">
+                                                <Panel>
+                                                    <nox:Icon Name="playIcon" Data="{DynamicResource NoxIconPlay}" />
+                                                    <nox:Icon Name="pauseIcon" Data="{DynamicResource NoxIconPause}" IsVisible="False" />
+                                                </Panel>
+                                            </Button>
+                                            <Button Name="PART_Stop"
+                                                    Classes="icon"
+                                                    AutomationProperties.Name="{TemplateBinding StopText}"
+                                                    ToolTip.Tip="{TemplateBinding StopText}">
+                                                <nox:Icon Data="{DynamicResource NoxIconStop}" />
+                                            </Button>
+                                            <ToggleButton Name="PART_Loop"
+                                                          Classes="icon"
+                                                          AutomationProperties.Name="{TemplateBinding LoopText}"
+                                                          IsChecked="{Binding IsLooping, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                                          ToolTip.Tip="{TemplateBinding LoopText}">
+                                                <nox:Icon Data="{DynamicResource NoxIconLoop}" />
+                                            </ToggleButton>
+                                            <TextBlock Name="readout" Text="{TemplateBinding Readout}" />
+                                        </StackPanel>
+                                    </DockPanel>
+                                </Border>
+                                <Border DockPanel.Dock="Top" Classes="ruler">
+                                    <DockPanel>
+                                        <Border DockPanel.Dock="Left" Width="{TemplateBinding NameWidth}" />
+                                        <t:TimelineRuler Name="PART_Ruler" />
+                                    </DockPanel>
+                                </Border>
+                                <Panel>
+                                    <t:TimelineSurface Name="PART_Surface" />
+                                    <ScrollBar Name="PART_VerticalBar"
+                                               HorizontalAlignment="Right"
+                                               AllowAutoHide="True"
+                                               IsVisible="False"
+                                               Orientation="Vertical" />
+                                    <ScrollBar Name="PART_HorizontalBar"
+                                               VerticalAlignment="Bottom"
+                                               AllowAutoHide="True"
+                                               IsVisible="False"
+                                               Orientation="Horizontal" />
+                                </Panel>
+                            </DockPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter>
+                <Style Selector="^:playing">
+                    <Style Selector="^ /template/ nox|Icon#playIcon">
+                        <Setter Property="IsVisible" Value="False" />
+                    </Style>
+                    <Style Selector="^ /template/ nox|Icon#pauseIcon">
+                        <Setter Property="IsVisible" Value="True" />
+                    </Style>
+                </Style>
+            </ControlTheme>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <Style Selector="t|TimelineView:playing /template/ Button#PART_Play">
+        <Setter Property="ToolTip.Tip" Value="{Binding PauseText, RelativeSource={RelativeSource AncestorType=t:TimelineView}}" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding PauseText, RelativeSource={RelativeSource AncestorType=t:TimelineView}}" />
+    </Style>
+    <Style Selector="t|TimelineView:not(:playing) /template/ Button#PART_Play">
+        <Setter Property="ToolTip.Tip" Value="{Binding PlayText, RelativeSource={RelativeSource AncestorType=t:TimelineView}}" />
+        <Setter Property="AutomationProperties.Name" Value="{Binding PlayText, RelativeSource={RelativeSource AncestorType=t:TimelineView}}" />
+    </Style>
+    <Style Selector="t|TimelineView /template/ Border.bar">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface2Brush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+        <Setter Property="Padding" Value="2" />
+    </Style>
+    <Style Selector="t|TimelineView /template/ TextBlock#readout">
+        <Setter Property="Margin" Value="8,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="FontFeatures" Value="+tnum" />
+    </Style>
+    <Style Selector="t|TimelineView /template/ Border.ruler">
+        <Setter Property="Height" Value="{DynamicResource NoxTimelineRulerHeight}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource NoxBorderSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="0,0,0,1" />
+    </Style>
+    <Style Selector="t|TimelineRuler">
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextMutedBrush}" />
+        <Setter Property="MarkerBrush" Value="{DynamicResource NoxTextBrush}" />
+    </Style>
+    <Style Selector="t|TimelineSurface Border.playhead">
+        <Setter Property="Background" Value="{DynamicResource NoxTextBrush}" />
+    </Style>
+    <Style Selector="t|TimelineSurface Border.line">
+        <Setter Property="Background" Value="{DynamicResource NoxBorderSubtleBrush}" />
+    </Style>
+    <Style Selector="t|TimelineSurface DockPanel.header">
+        <Setter Property="Background" Value="{DynamicResource NoxSurface2Brush}" />
+    </Style>
+    <Style Selector="t|TimelineSurface DockPanel.header &gt; TextBlock">
+        <Setter Property="Margin" Value="6,0" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Foreground" Value="{DynamicResource NoxTextMutedBrush}" />
+        <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+    </Style>
+    <Style Selector="t|TimelineSurface Button.add">
+        <Setter Property="Width" Value="{DynamicResource NoxTimelineLaneHeight}" />
+        <Setter Property="Height" Value="{DynamicResource NoxTimelineLaneHeight}" />
+        <Setter Property="MinHeight" Value="0" />
+    </Style>
+</Styles>

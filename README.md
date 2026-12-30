@@ -27,6 +27,7 @@
 | `Nox.Avalonia.PropertyGrid` | Theme extension for `bodong.Avalonia.PropertyGrid` | `net11.0`        |
 | `Nox.Avalonia.Graph`        | Node graph control                                 | `net11.0`        |
 | `Nox.Avalonia.ColorPicker`  | Color field and theme for the color picker         | `net11.0`        |
+| `Nox.Avalonia.Timeline`     | Track timeline control                             | `net11.0`        |
 
 ### Getting Started
 
@@ -147,6 +148,43 @@ Add `<cp:NoxColorPickerTheme />` to `App.axaml`, with
 `Text` is `#RRGGBB`, or `#RRGGBBAA` with transparency, and empty for none; `Color` holds the same value
 as a `Color?`. The property grid theme already includes this package: it edits `Color` properties, and
 `string` properties marked `[ColorEditor]`.
+
+##### 6. Timeline (`Nox.Avalonia.Timeline`)
+
+```bash
+dotnet add package Nox.Avalonia.Timeline
+```
+
+Add `<t:NoxTimelineTheme />` to `App.axaml`, with
+`xmlns:t="clr-namespace:Nox.Avalonia.Timeline;assembly=Nox.Avalonia.Timeline"`, then dock it, for
+example in the bottom of a `ModuleLayout` to make its height resizable:
+
+```xml
+<nox:TimelineView ItemsSource="{Binding Tracks}"
+                  Position="{Binding Position}"
+                  SelectedClip="{Binding SelectedClip}"
+                  IsPlaying="{Binding IsPlaying}"
+                  ChangeCommand="{Binding ChangeCommand}" />
+```
+
+- Tracks and clips are records: `TimelineTrack(Id, Name, Clips)` and `TimelineClip(Id, Label, Start, Length)`,
+  with times as `TimeSpan`. `Limits` says what of a clip can change; without it the clip is fixed.
+- The control changes nothing. `ChangeCommand` gets a `TimelineChange` (start, length and track), which
+  is one undo step; the app then gives it the new tracks. Ids keep the selection and focus in place.
+- The app keeps the time: while `IsPlaying`, it advances `Position` and honors `IsLooping`.
+- `TimeFormat` writes the times; without it they are in seconds. Button wording is set by the
+  `...Text` properties.
+
+| Input                                    | Does                                        |
+| ---------------------------------------- | ------------------------------------------- |
+| Drag, drag an edge                       | Move, resize; Alt turns snapping off        |
+| Ctrl/Cmd + wheel, Shift + wheel          | Zoom, scroll sideways                       |
+| Left, Right                              | Move the clip, or scrub on the ruler        |
+| Shift + Left, Right                      | Resize the end; with Ctrl/Cmd, the start    |
+| Ctrl/Cmd + Left, Right                   | Previous or next clip                       |
+| Up, Down (with Alt)                      | Go to (move to) another track               |
+| Space, Home, End                         | Play or pause, go to the start or the end   |
+| Delete, Ctrl/Cmd + D, Escape             | Delete, duplicate, cancel a drag            |
 
 ---
 
