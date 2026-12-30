@@ -5,6 +5,7 @@
 ### Fixed
 
 - The header of a `Pane` that does not collapse is no longer a button.
+- The property grid leaves Up, Down and Esc to text boxes in popups.
 
 ## 2.0.0
 

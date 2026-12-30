@@ -29,7 +29,10 @@ public static class PropertyGridBehaviors
         grid.AddHandler(InputElement.GotFocusEvent, (_, e) => before = (e.Source as TextBox)?.Text);
         grid.AddHandler(InputElement.KeyDownEvent, (_, e) =>
         {
-            if (e.Source is not TextBox { AcceptsReturn: false } box || box.FindAncestorOfType<TableEditor>() is not null)
+            // Keys of a popup's box also route through the grid; only the grid's own cells are ours.
+            if (e.Source is not TextBox { AcceptsReturn: false } box
+                || !grid.IsVisualAncestorOf(box)
+                || box.FindAncestorOfType<TableEditor>() is not null)
             {
                 return;
             }
