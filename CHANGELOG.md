@@ -2,6 +2,11 @@
 
 ## Next
 
+### Added
+
+- `ZoomCanvas.IsGridOnTop` draws the grid over the content, and `ZoomCanvas.Actions` adds buttons to
+  the option bar.
+
 ### Fixed
 
 - The header of a `Pane` that does not collapse is no longer a button.

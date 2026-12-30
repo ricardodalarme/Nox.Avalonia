@@ -1,3 +1,4 @@
+using Avalonia.Collections;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
@@ -28,6 +29,13 @@ public partial class ZoomCanvas : ContentControl
     [GeneratedStyledProperty]
     public partial bool ShowGrid { get; set; }
 
+    /// <summary>Whether the grid is drawn over the content, under the overlay.</summary>
+    [GeneratedStyledProperty]
+    public partial bool IsGridOnTop { get; set; }
+
+    /// <summary>The controls of the option bar, before the zoom buttons.</summary>
+    public AvaloniaList<Control> Actions { get; } = [];
+
     /// <summary>The grid cell in content units.</summary>
     [GeneratedStyledProperty(DefaultValue = 22d)]
     public partial double GridSize { get; set; }
@@ -53,6 +61,7 @@ public partial class ZoomCanvas : ContentControl
 
     private Panel? _well;
     private Control? _world;
+    private Control? _overlayWorld;
     private ZoomGrid? _grid;
     private Point? _panFrom;
     private bool _space;
@@ -79,7 +88,9 @@ public partial class ZoomCanvas : ContentControl
         base.OnApplyTemplate(e);
         _well = e.NameScope.Find<Panel>("PART_Well");
         _world = e.NameScope.Find<Control>("PART_World");
+        _overlayWorld = e.NameScope.Find<Control>("PART_OverlayWorld");
         _grid = e.NameScope.Find<ZoomGrid>("PART_Grid");
+        _grid?.ZIndex = IsGridOnTop ? 1 : -1;
         e.NameScope.Find<Button>("PART_FitButton")?.AddHandler(Button.ClickEvent, (object? _, RoutedEventArgs _) => Fit());
         e.NameScope.Find<Button>("PART_ZoomInButton")?.AddHandler(Button.ClickEvent, (object? _, RoutedEventArgs _) => ZoomBy(1.25));
         e.NameScope.Find<Button>("PART_ZoomOutButton")?.AddHandler(Button.ClickEvent, (object? _, RoutedEventArgs _) => ZoomBy(1 / 1.25));
@@ -100,6 +111,10 @@ public partial class ZoomCanvas : ContentControl
         if (change.Property == ZoomProperty || change.Property == OffsetProperty || change.Property == GridSizeProperty)
         {
             Apply();
+        }
+        else if (change.Property == IsGridOnTopProperty)
+        {
+            _grid?.ZIndex = IsGridOnTop ? 1 : -1;
         }
     }
 
@@ -139,7 +154,9 @@ public partial class ZoomCanvas : ContentControl
 
     private void Apply()
     {
-        _world?.RenderTransform = new MatrixTransform(Matrix.CreateScale(Zoom, Zoom) * Matrix.CreateTranslation(Offset));
+        var transform = new MatrixTransform(Matrix.CreateScale(Zoom, Zoom) * Matrix.CreateTranslation(Offset));
+        _world?.RenderTransform = transform;
+        _overlayWorld?.RenderTransform = transform;
         _grid?.Set(GridSize * Zoom, Offset);
     }
 

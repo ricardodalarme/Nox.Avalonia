@@ -21,6 +21,13 @@
                                 BorderThickness="{DynamicResource NoxBorderThicknessBottom}">
                             <DockPanel>
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <ItemsControl ItemsSource="{Binding Actions, RelativeSource={RelativeSource TemplatedParent}}">
+                                        <ItemsControl.ItemsPanel>
+                                            <ItemsPanelTemplate>
+                                                <StackPanel Orientation="Horizontal" />
+                                            </ItemsPanelTemplate>
+                                        </ItemsControl.ItemsPanel>
+                                    </ItemsControl>
                                     <Button Name="PART_FitButton"
                                             Classes="quiet"
                                             Content="{TemplateBinding FitText}"
@@ -38,14 +45,22 @@
                             </DockPanel>
                         </Border>
                         <Panel Name="PART_Well" ClipToBounds="True" Background="{TemplateBinding Background}">
-                            <nox:ZoomGrid Name="PART_Grid" IsVisible="{TemplateBinding ShowGrid}" Stroke="{DynamicResource NoxBorderSubtleBrush}" />
-                            <!-- a canvas, so the content takes its own size -->
+                            <nox:ZoomGrid Name="PART_Grid" IsHitTestVisible="False" IsVisible="{TemplateBinding ShowGrid}" Stroke="{DynamicResource NoxBorderSubtleBrush}" />
+                            <!-- canvases, so the content takes its own size -->
                             <Canvas>
                                 <Panel Name="PART_World" RenderTransformOrigin="0,0">
                                     <ContentPresenter Name="PART_ContentPresenter"
                                                       RenderOptions.BitmapInterpolationMode="None"
                                                       Content="{TemplateBinding Content}"
                                                       ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                </Panel>
+                            </Canvas>
+                            <!-- its own layer, so the grid can go between it and the content -->
+                            <Canvas ZIndex="2">
+                                <Panel Name="PART_OverlayWorld"
+                                       RenderTransformOrigin="0,0"
+                                       MinWidth="{Binding #PART_World.Bounds.Width}"
+                                       MinHeight="{Binding #PART_World.Bounds.Height}">
                                     <ContentPresenter Content="{TemplateBinding Overlay}" />
                                 </Panel>
                             </Canvas>
