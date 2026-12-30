@@ -18,6 +18,7 @@ public enum StatKind
     Percent,
 }
 
+[TypeConverter(typeof(ExpandableObjectConverter))]
 public sealed class Bonus
 {
     public string Stat { get; set; } = "Strength";
@@ -58,4 +59,11 @@ public sealed class Item
 
     [Category("Effects")]
     public BindingList<string> Tags { get; set; } = ["potion", "fire"];
+
+    [Category("Look")]
+    public global::Avalonia.Media.Color Tint { get; set; } = global::Avalonia.Media.Colors.Orange;
+
+    [Category("Look")]
+    [DisplayName("Set bonus")]
+    public Bonus SetBonus { get; set; } = new() { Stat = "Vigor", Value = 5 };
 }
