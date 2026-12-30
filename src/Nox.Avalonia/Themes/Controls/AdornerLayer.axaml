@@ -12,6 +12,9 @@
 
     <!-- for boxed controls: the ring sits just outside the border -->
     <FocusAdornerTemplate x:Key="NoxOutsideFocusAdorner">
-        <Border Margin="{DynamicResource NoxFocusOffset}" BorderBrush="{DynamicResource NoxFocusBrush}" BorderThickness="{DynamicResource NoxBorderThickness}" />
+        <Border AdornerLayer.IsClipEnabled="False"
+                Margin="{DynamicResource NoxFocusOffset}"
+                BorderBrush="{DynamicResource NoxFocusBrush}"
+                BorderThickness="{DynamicResource NoxBorderThickness}" />
     </FocusAdornerTemplate>
 </ResourceDictionary>
