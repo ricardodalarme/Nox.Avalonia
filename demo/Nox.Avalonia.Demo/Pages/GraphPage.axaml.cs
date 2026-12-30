@@ -11,8 +11,15 @@ public partial class GraphPage : UserControl
     private List<GraphNode> _nodes =
     [
         new("greet", "greet  · starts here", "Welcome to Briarwood, traveller.",
-            [new("1. Who are you?", "who"), new("2. Any work?", "work"), new("3. [ends] Goodbye.", null)], CanAddPort: true),
-        new("who", "who", "Only the innkeeper.", [new("1. I see.", "greet")], CanAddPort: true),
+            [
+                new("1. Who are you?", "who"),
+                new("2. Any work?", "work") { Tags = [new("Condition", BadgeKind.Warning, "Level 5 or higher")] },
+                new("3. [ends] Goodbye.", null),
+            ], CanAddPort: true)
+        {
+            Tags = [new("Starts quest", BadgeKind.Success), new("Opens shop")],
+        },
+        new("who", "who", "Only the innkeeper. I have kept this house for thirty winters, fed every soul who came up the north road, and never once asked where they were going.", [new("1. I see.", "greet")], CanAddPort: true),
         new("work", "work", "Rats in the cellar again.", [new("1. I will look.", "thanks"), new("2. Not today.", "greet")]),
         new("thanks", "thanks", "You have my thanks.", []),
         new("lost", "lost  · ! never reached", "Nothing leads here.", [], Marked: true),
@@ -23,7 +30,7 @@ public partial class GraphPage : UserControl
     public GraphPage()
     {
         InitializeComponent();
-        _places = GraphLayout.Arrange(_nodes, ["greet"]);
+        _places = GraphLayout.Arrange(_nodes, ["greet"], Graph.Metrics);
         Show();
         Graph.Selected = "greet";
         Graph.NodeSelected += id => Graph.Selected = id;
@@ -35,6 +42,16 @@ public partial class GraphPage : UserControl
             var port = node.Ports[request.From.Port] with { Target = request.Target };
             _nodes = [.. _nodes];
             _nodes[index] = node with { Ports = node.Ports.SetItem(request.From.Port, port) };
+            Show();
+        };
+        Graph.TextEdited += edit =>
+        {
+            var index = _nodes.FindIndex(node => node.Id == edit.Node);
+            var node = _nodes[index];
+            _nodes = [.. _nodes];
+            _nodes[index] = edit.Port is { } port
+                ? node with { Ports = node.Ports.SetItem(port, node.Ports[port] with { Text = edit.Text }) }
+                : node with { Text = edit.Text };
             Show();
         };
         Graph.PortRequested += id =>

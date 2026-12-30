@@ -23,6 +23,12 @@ public readonly record struct GraphPortRef(string Node, int Port);
 /// <param name="At">The point in the graph where it was dropped.</param>
 public readonly record struct GraphLinkRequest(GraphPortRef From, string? Target, Point At);
 
+/// <summary>New words for the body of a node, or for one of its answers.</summary>
+/// <param name="Node">The node.</param>
+/// <param name="Port">The answer, or <see langword="null"/> for the body.</param>
+/// <param name="Text">What was typed.</param>
+public readonly record struct GraphTextEdit(string Node, int? Port, string Text);
+
 /// <summary>
 /// Boxes joined by links, with zoom, scroll and dragging. It draws what it is given and reports what the
 /// maker asks for; it changes nothing itself.
@@ -44,6 +50,7 @@ public partial class GraphView : TemplatedControl
     private Hit? _pressed;
     private bool _panning;
     private bool _dragged;
+    private (string Node, Action<bool> End)? _editing;
 
     public static readonly DirectProperty<GraphView, double> ZoomProperty =
         AvaloniaProperty.RegisterDirect<GraphView, double>(nameof(Zoom), static view => view.Zoom);
@@ -72,6 +79,17 @@ public partial class GraphView : TemplatedControl
 
     [GeneratedStyledProperty(DefaultValue = 1.5)]
     public partial double MaxZoom { get; set; }
+
+    /// <summary>Whether a double-click or F2 edits the body of a node or an answer.</summary>
+    [GeneratedStyledProperty]
+    public partial bool CanEditText { get; set; }
+
+    /// <summary>Lets a body grow with its text; <see cref="TextHeight"/> is then the least it takes.</summary>
+    [GeneratedStyledProperty]
+    public partial bool IsTextHeightAuto { get; set; }
+
+    [GeneratedStyledProperty(DefaultValue = 24d)]
+    public partial double TagsHeight { get; set; }
 
     /// <summary>What the row that adds a port says.</summary>
     [GeneratedStyledProperty(DefaultValue = "+")]
@@ -138,6 +156,9 @@ public partial class GraphView : TemplatedControl
     /// <summary>Raised when a node was moved and left in its new place.</summary>
     public event Action<string, Point>? NodeMoved;
 
+    /// <summary>Raised when the maker changed the words of a body or an answer.</summary>
+    public event Action<GraphTextEdit>? TextEdited;
+
     /// <summary>Raised when the maker asks a node for one more way out.</summary>
     public event Action<string>? PortRequested;
 
@@ -166,7 +187,10 @@ public partial class GraphView : TemplatedControl
     public bool IsLinking => Armed is not null;
 
     /// <summary>The sizes the boxes are drawn with; pass them to <see cref="GraphLayout.Arrange"/>.</summary>
-    public GraphMetrics Metrics => new(NodeWidth, TitleHeight, TextHeight, PortHeight);
+    public GraphMetrics Metrics => new(NodeWidth, TitleHeight, TextHeight, PortHeight, TagsHeight: TagsHeight)
+    {
+        MeasureText = IsTextHeightAuto ? MeasureBody : null,
+    };
 
     /// <summary>Draws the nodes at their places. Boxes that did not change are kept.</summary>
     public void Show(IReadOnlyList<GraphNode> nodes, IReadOnlyDictionary<string, Point> places)
@@ -199,8 +223,11 @@ public partial class GraphView : TemplatedControl
         }
         else if (change.Property == NodeWidthProperty || change.Property == TitleHeightProperty
             || change.Property == TextHeightProperty || change.Property == PortHeightProperty
-            || change.Property == AddPortTextProperty || change.Property == CanLinkProperty)
+            || change.Property == AddPortTextProperty || change.Property == CanLinkProperty
+            || change.Property == TagsHeightProperty || change.Property == IsTextHeightAutoProperty
+            || change.Property == FontSizeProperty || change.Property == FontFamilyProperty)
         {
+            _editing?.End(false);
             foreach (var (_, box) in _boxes.Values)
             {
                 _world.Children.Remove(box);
@@ -223,6 +250,7 @@ public partial class GraphView : TemplatedControl
         var wanted = nodes.Select(static node => node.Id).ToHashSet(StringComparer.Ordinal);
         foreach (var id in _boxes.Keys.Where(id => !wanted.Contains(id)).ToArray())
         {
+            EndEditOf(id);
             _world.Children.Remove(_boxes[id].Box);
             _boxes.Remove(id);
             _places.Remove(id);
@@ -234,6 +262,7 @@ public partial class GraphView : TemplatedControl
             {
                 if (drawn.Box is not null)
                 {
+                    EndEditOf(node.Id);
                     _world.Children.Remove(drawn.Box);
                 }
 
@@ -386,7 +415,8 @@ public partial class GraphView : TemplatedControl
     private void OnPressed(object? sender, PointerPressedEventArgs e)
     {
         var point = e.GetCurrentPoint(this);
-        if (!point.Properties.IsLeftButtonPressed && !point.Properties.IsMiddleButtonPressed)
+        if (InEditor(e.Source)
+            || (!point.Properties.IsLeftButtonPressed && !point.Properties.IsMiddleButtonPressed))
         {
             return;
         }
@@ -512,7 +542,7 @@ public partial class GraphView : TemplatedControl
     {
         _links.Loose =
             Armed is { } port && _places.TryGetValue(port.Node, out var from)
-                ? (from + new Point(NodeWidth, Metrics.PortOffset(port.Port)), to)
+                ? (from + new Point(NodeWidth, Metrics.PortOffset(_boxes[port.Node].Node, port.Port)), to)
                 : null;
         _links.InvalidateVisual();
     }
@@ -541,6 +571,22 @@ public partial class GraphView : TemplatedControl
 
     private void OnKey(object? sender, KeyEventArgs e)
     {
+        if (InEditor(e.Source))
+        {
+            return;
+        }
+
+        if (e.Key == Key.F2)
+        {
+            var hit = HitOf(e.Source);
+            if ((hit?.Node ?? Selected) is { } edited)
+            {
+                e.Handled = BeginEdit(edited, hit?.Port);
+            }
+
+            return;
+        }
+
         var step = e.Key switch
         {
             Key.Left => new Vector(1, 0),
@@ -613,18 +659,30 @@ public partial class GraphView : TemplatedControl
     private Panel Box(GraphNode node)
     {
         var rows = new StackPanel();
-        var title = Row(node.Title, TitleHeight, Describe(NodeNameFormat, node.Title, node.Id), new Hit(node.Id, null));
+        var title = Row(node.Title, TitleHeight, Named(Describe(NodeNameFormat, node.Title, node.Id), node.Tags), new Hit(node.Id, null));
         title.Classes.Add("title");
         title.Click += (_, _) => Pick(node.Id);
         rows.Children.Add(title);
 
+        if (!node.Tags.IsEmpty)
+        {
+            var tags = Badges(node.Tags);
+            tags.Classes.Add("tags");
+            tags.Height = TagsHeight;
+            tags.Tag = new Hit(node.Id, null);
+            tags.PointerReleased += (_, _) => Pick(node.Id);
+            rows.Children.Add(tags);
+        }
+
         var text = new TextBlock
         {
             Text = node.Text,
-            Height = TextHeight,
+            Height = Metrics.TextHeightOf(node),
             Classes = { "body" },
             Tag = new Hit(node.Id, null),
         };
+        text.Classes.Set("auto", IsTextHeightAuto);
+        text.DoubleTapped += (_, e) => e.Handled = BeginEdit(node.Id, null);
         AutomationProperties.SetName(text, Describe(TextNameFormat, node.Text, node.Id));
         ToolTip.SetTip(text, node.Text);
         text.PointerReleased += (_, _) =>
@@ -640,7 +698,22 @@ public partial class GraphView : TemplatedControl
         {
             var port = new GraphPortRef(node.Id, index);
             var label = node.Ports[index].Text;
-            var row = Row(label, PortHeight, Describe(PortNameFormat, label, node.Id, index + 1), new Hit(node.Id, index));
+            var edited = index;
+            var tags = node.Ports[index].Tags;
+            var row = Row(label, PortHeight, Named(Describe(PortNameFormat, label, node.Id, index + 1), tags), new Hit(node.Id, index));
+            if (!tags.IsEmpty)
+            {
+                var badges = Badges(tags);
+                DockPanel.SetDock(badges, Dock.Right);
+                row.ContentTemplate = null;
+                row.HorizontalContentAlignment = HorizontalAlignment.Stretch;
+                row.Content = new DockPanel
+                {
+                    Children = { badges, new TextBlock { Text = label, TextTrimming = TextTrimming.CharacterEllipsis, VerticalAlignment = VerticalAlignment.Center } },
+                };
+            }
+
+            row.DoubleTapped += (_, e) => e.Handled = BeginEdit(node.Id, edited);
             row.Click += (_, _) =>
             {
                 if (_dragged)
@@ -692,6 +765,131 @@ public partial class GraphView : TemplatedControl
 
         return box;
     }
+
+    /// <summary>Puts a text box over the body of a node, or over one of its answers.</summary>
+    /// <returns>Whether there was something to edit.</returns>
+    public bool BeginEdit(string id, int? port = null)
+    {
+        if (!CanEditText
+            || !_boxes.TryGetValue(id, out var drawn)
+            || drawn.Box is not Panel { Children: [Border { Child: StackPanel rows }, ..] }
+            || (port is { } wanted && (wanted < 0 || wanted >= drawn.Node.Ports.Length)))
+        {
+            return false;
+        }
+
+        _editing?.End(true);
+        Disarm();
+        var shown = rows.Children.First(child => port is null ? child.Classes.Contains("body") : child.Tag is Hit { Port: { } p } && p == port);
+        var before = port is { } index
+            ? drawn.Node.Ports[index].EditText ?? drawn.Node.Ports[index].Text
+            : drawn.Node.EditText ?? drawn.Node.Text;
+        var editor = new TextBox
+        {
+            Text = before,
+            Height = port is null ? Metrics.TextHeightOf(drawn.Node) : PortHeight,
+            MinHeight = 0,
+            // Shift+Enter breaks a line of a body; an answer is one line.
+            AcceptsReturn = port is null,
+            TextWrapping = port is null ? TextWrapping.Wrap : TextWrapping.NoWrap,
+        };
+        AutomationProperties.SetName(editor, AutomationProperties.GetName(shown));
+
+        _editing = (id, End);
+        shown.IsVisible = false;
+        rows.Children.Insert(rows.Children.IndexOf(shown), editor);
+        editor.AddHandler(KeyDownEvent, OnEditorKey, RoutingStrategies.Tunnel);
+        editor.LostFocus += (_, _) =>
+        {
+            // Its own menu takes the focus for a while.
+            if (editor.ContextFlyout?.IsOpen != true)
+            {
+                End(true);
+            }
+        };
+        editor.UpdateLayout();
+        editor.Focus();
+        editor.SelectAll();
+        return true;
+
+        void End(bool commit)
+        {
+            if (!rows.Children.Contains(editor))
+            {
+                return;
+            }
+
+            var typed = editor.Text ?? string.Empty;
+            _editing = null;
+            rows.Children.Remove(editor);
+            shown.IsVisible = true;
+            if (commit && typed != before)
+            {
+                TextEdited?.Invoke(new GraphTextEdit(id, port, typed));
+            }
+        }
+
+        void OnEditorKey(object? sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Escape || (e.Key == Key.Enter && !e.KeyModifiers.HasFlag(KeyModifiers.Shift)))
+            {
+                e.Handled = true;
+                End(e.Key == Key.Enter);
+                Focus();
+            }
+        }
+    }
+
+    private void EndEditOf(string id)
+    {
+        if (_editing is { } editing && editing.Node == id)
+        {
+            editing.End(false);
+        }
+    }
+
+    private static bool InEditor(object? source) =>
+        source is Visual visual && visual.FindAncestorOfType<TextBox>(includeSelf: true) is not null;
+
+    // How tall a body is when all of its text is shown.
+    private double MeasureBody(GraphNode node)
+    {
+        var padding = this.TryFindResource("NoxGraphTextPadding", out var found) && found is Thickness value ? value : new Thickness(10, 4);
+        // Measured by a text block, whose lines are what will be drawn.
+        var text = new TextBlock
+        {
+            Text = node.Text,
+            FontFamily = FontFamily,
+            FontSize = FontSize,
+            Padding = padding,
+            // The theme's body text sets its own line height.
+            LineHeight = this.TryFindResource("NoxLineHeightBody", out var line) && line is double height ? height : double.NaN,
+            TextWrapping = TextWrapping.Wrap,
+        };
+        // Less the border of the box.
+        text.Measure(new Size(Math.Max(1, NodeWidth - 2), double.PositiveInfinity));
+        return Math.Max(TextHeight, Math.Ceiling(text.DesiredSize.Height));
+    }
+
+    private static StackPanel Badges(IEnumerable<GraphTag> tags)
+    {
+        var row = new StackPanel { Orientation = Orientation.Horizontal, ClipToBounds = true, Classes = { "badges" } };
+        foreach (var tag in tags)
+        {
+            var badge = new Badge { Kind = tag.Kind, Value = tag.Text };
+            if (tag.Tip is { } tip)
+            {
+                ToolTip.SetTip(badge, tip);
+            }
+
+            row.Children.Add(badge);
+        }
+
+        return row;
+    }
+
+    private static string Named(string name, IEnumerable<GraphTag> tags) =>
+        string.Join(", ", tags.Select(static tag => tag.Text).Prepend(name));
 
     private static string Describe(string? format, string fallback, string id, int port = 0) =>
         format is null ? fallback : string.Format(CultureInfo.CurrentCulture, format, id, port);
@@ -757,7 +955,7 @@ public partial class GraphView : TemplatedControl
 
                 for (var port = 0; port < node.Ports.Length; port++)
                 {
-                    var from = at + new Point(metrics.Width, metrics.PortOffset(port));
+                    var from = at + new Point(metrics.Width, metrics.PortOffset(node, port));
                     var picked = node.Id == view.Selected;
                     // Square ports, like every corner of the theme.
                     context.FillRectangle((picked ? accent : idle) ?? Brushes.Transparent, new Rect(from.X - 4, from.Y - 4, 8, 8));

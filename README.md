@@ -130,7 +130,14 @@ graph.Show(nodes, places);
 graph.NodeSelected += id => graph.Selected = id;
 ```
 
-The graph edits nothing: it reports `LinkRequested`, `NodeMoved` and `PortRequested`, and the app shows the result.
+The graph edits nothing: it reports `LinkRequested`, `NodeMoved`, `PortRequested` and `TextEdited`, and
+the app shows the result.
+
+- `Tags` on a `GraphNode` or `GraphPort` are badges: `new GraphTag("Starts quest", BadgeKind.Success)`.
+- `IsTextHeightAuto` grows each body with its text. Arrange with `graph.Metrics` once the view is loaded,
+  so that the layout knows the heights.
+- `CanEditText` edits a body or an answer on a double-click or F2: Enter commits, Shift+Enter breaks a line,
+  Esc cancels. Set `EditText` when the box shows more than what is edited, such as a number.
 
 ##### 5. Color picker (`Nox.Avalonia.ColorPicker`)
 

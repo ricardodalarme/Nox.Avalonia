@@ -17,6 +17,8 @@
         <graph:GraphView Name="Graph"
                          AutomationProperties.Name="Dialogue graph"
                          AddPortText="+ Add choice"
+                         CanEditText="True"
+                         IsTextHeightAuto="True"
                          NodeNameFormat="Line {0}"
                          TextNameFormat="Text of {0}"
                          PortNameFormat="Choice {1} of {0}"

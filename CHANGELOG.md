@@ -2,10 +2,16 @@
 
 ## Next
 
+### Changed
+
+- `GraphMetrics.PortOffset` takes the node, since tags and growing text move the ports.
+
 ### Added
 
 - `Nox.Avalonia.Timeline`: a `TimelineView` with tracks and clips, zoom, scrubbing, a transport bar,
   and editing by pointer and keyboard.
+- Graph: badges on boxes and answers (`Tags`), bodies that grow with their text (`IsTextHeightAuto`),
+  and editing text on the box by double-click or F2 (`CanEditText`, `TextEdited`).
 
 ### Fixed
 
