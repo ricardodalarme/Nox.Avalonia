@@ -7,6 +7,7 @@
 - `ZoomCanvas.IsGridOnTop` draws the grid over the content, and `ZoomCanvas.Actions` adds buttons to
   the option bar.
 - `ModuleLayout`: resizable, collapsible side panels and a bottom dock around a workspace.
+- `CommitOnEnterOrLeave`: runs a command when a text box is committed; Esc puts the text back.
 
 ### Fixed
 
