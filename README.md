@@ -26,6 +26,7 @@
 | `Nox.Avalonia.DataGrid`     | Theme extension for `Avalonia.Controls.DataGrid`   | `net11.0`        |
 | `Nox.Avalonia.PropertyGrid` | Theme extension for `bodong.Avalonia.PropertyGrid` | `net11.0`        |
 | `Nox.Avalonia.Graph`        | Node graph control                                 | `net11.0`        |
+| `Nox.Avalonia.ColorPicker`  | Color field and theme for the color picker         | `net11.0`        |
 
 ### Getting Started
 
@@ -130,6 +131,23 @@ graph.NodeSelected += id => graph.Selected = id;
 
 The graph edits nothing: it reports `LinkRequested`, `NodeMoved` and `PortRequested`, and the app shows the result.
 
+##### 5. Color picker (`Nox.Avalonia.ColorPicker`)
+
+```bash
+dotnet add package Nox.Avalonia.ColorPicker
+```
+
+Add `<cp:NoxColorPickerTheme />` to `App.axaml`, with
+`xmlns:cp="clr-namespace:Nox.Avalonia.ColorPicker;assembly=Nox.Avalonia.ColorPicker"`, then:
+
+```xml
+<nox:ColorField Text="{Binding Tint}" IsAlphaEnabled="True" Swatches="{Binding ProjectColors}" />
+```
+
+`Text` is `#RRGGBB`, or `#RRGGBBAA` with transparency, and empty for none; `Color` holds the same value
+as a `Color?`. The property grid theme already includes this package: it edits `Color` properties, and
+`string` properties marked `[ColorEditor]`.
+
 ---
 
 ### Using the theme
@@ -138,7 +156,7 @@ Everything below is in the `https://github.com/ricardodalarme/Nox.Avalonia` XML 
 
 | Kind            | Names |
 | --------------- | ----- |
-| Controls        | `Pane`, `Toolbar`, `PageHeader`, `StatusBar`, `Badge`, `ThumbnailItem`, `GroupedList`, `FormRow`, `ResourcePicker`, `RuleBuilder`, `Dialog`, `ZoomCanvas`, `ModuleLayout`, `EmptyState`, `Banner`, `Icon` |
+| Controls        | `Pane`, `Toolbar`, `PageHeader`, `StatusBar`, `Badge`, `ThumbnailItem`, `GroupedList`, `FormRow`, `ResourcePicker`, `RuleBuilder`, `Dialog`, `ZoomCanvas`, `ModuleLayout`, `EmptyState`, `Banner`, `Icon`, `ColorField` (color picker package) |
 | Button classes  | `primary`, `destructive`, `quiet`, `icon` |
 | List classes    | `flush`, `segmented`, `assets` |
 | Text classes    | `title`, `heading`, `body`, `label`, `caption`, `mono` |

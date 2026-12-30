@@ -1,13 +1,21 @@
 # Changelog
 
-## Next
+## 2.1.0
 
 ### Added
 
+- `Nox.Avalonia.ColorPicker`: a `ColorField` (swatch, hex box, picker and quick colors) and the Nox
+  look for Avalonia's `ColorPicker` and `ColorView`.
+- `[ColorEditor]` edits a string property of the property grid as a color.
 - `ZoomCanvas.IsGridOnTop` draws the grid over the content, and `ZoomCanvas.Actions` adds buttons to
   the option bar.
 - `ModuleLayout`: resizable, collapsible side panels and a bottom dock around a workspace.
 - `CommitOnEnterOrLeave`: runs a command when a text box is committed; Esc puts the text back.
+
+### Changed
+
+- Color properties in the property grid are edited with `ColorField`.
+  `Nox.Avalonia.PropertyGrid` now depends on `Nox.Avalonia.ColorPicker`.
 
 ### Fixed
 
