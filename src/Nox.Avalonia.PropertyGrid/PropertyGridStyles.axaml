@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:nox="using:Nox.Avalonia"
         xmlns:pg="using:Avalonia.PropertyGrid.Controls"
+        xmlns:cp="using:Nox.Avalonia.ColorPicker"
         xmlns:pgl="using:Avalonia.PropertyGrid.Localization"
         xmlns:pgu="using:Avalonia.PropertyGrid.Utils">
 
@@ -11,6 +12,9 @@
         <x:Double x:Key="DatePickerThemeMinWidth">0</x:Double>
         <x:Double x:Key="TimePickerThemeMinWidth">0</x:Double>
     </Styles.Resources>
+
+    <!-- the library brings color themes of its own into the grid; ours come after them -->
+    <cp:NoxColorPickerTheme />
 
     <Style Selector="pg|PropertyGrid">
         <Setter Property="IsQuickFilterVisible" Value="False" />

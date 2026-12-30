@@ -1,7 +1,8 @@
 ﻿<Styles x:Class="Nox.Avalonia.PropertyGrid.NoxPropertyGridTheme"
         xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:local="using:Nox.Avalonia.PropertyGrid">
+        xmlns:local="using:Nox.Avalonia.PropertyGrid"
+        xmlns:cp="using:Nox.Avalonia.ColorPicker">
     <Styles.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
@@ -9,6 +10,8 @@
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Styles.Resources>
+
+    <cp:NoxColorPickerTheme />
 
     <Style Selector="local|TableEditor Grid.row">
         <Setter Property="MinHeight" Value="{DynamicResource NoxRowHeight}" />

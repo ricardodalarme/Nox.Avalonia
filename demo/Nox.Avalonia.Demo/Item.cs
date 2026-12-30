@@ -64,6 +64,11 @@ public sealed class Item
     public global::Avalonia.Media.Color Tint { get; set; } = global::Avalonia.Media.Colors.Orange;
 
     [Category("Look")]
+    [DisplayName("Name color")]
+    [ColorEditor]
+    public string NameColor { get; set; } = "#5B9DD9";
+
+    [Category("Look")]
     [DisplayName("Set bonus")]
     public Bonus SetBonus { get; set; } = new() { Stat = "Vigor", Value = 5 };
 }
