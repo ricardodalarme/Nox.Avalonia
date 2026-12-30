@@ -55,8 +55,6 @@
                                IsOpen="{TemplateBinding IsDropDownOpen,
                                                         Mode=TwoWay}"
                                PlacementTarget="{TemplateBinding}"
-                               HorizontalOffset="-8"
-                               VerticalOffset="-8"
                                IsLightDismissEnabled="True"
                                InheritsTransform="True">
                             <Border Classes="popup" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}">

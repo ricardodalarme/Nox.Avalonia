@@ -23,8 +23,6 @@
                         <Popup Name="PART_Popup"
                                PlacementTarget="{TemplateBinding}"
                                IsLightDismissEnabled="False"
-                               HorizontalOffset="-8"
-                               VerticalOffset="-8"
                                MaxHeight="{TemplateBinding MaxDropDownHeight}">
                             <Border Classes="popup" MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}">
                                 <ListBox Name="PART_SelectingItemsControl"

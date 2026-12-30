@@ -18,8 +18,6 @@
                     </Border>
                     <Popup Name="PART_Popup"
                            Placement="BottomEdgeAlignedLeft"
-                           HorizontalOffset="-8"
-                           VerticalOffset="-8"
                            IsOpen="{TemplateBinding IsSubMenuOpen,
                                                     Mode=TwoWay}"
                            OverlayInputPassThroughElement="{Binding $parent[Menu]}">
@@ -80,8 +78,7 @@
                     </Border>
                     <Popup Name="PART_Popup"
                            Placement="RightEdgeAlignedTop"
-                           HorizontalOffset="-16"
-                           VerticalOffset="-10"
+                           VerticalOffset="-3"
                            IsOpen="{TemplateBinding IsSubMenuOpen,
                                                     Mode=TwoWay}">
                         <Border Classes="popup">
