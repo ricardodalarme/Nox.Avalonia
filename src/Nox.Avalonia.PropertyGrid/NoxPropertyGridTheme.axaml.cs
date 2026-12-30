@@ -12,6 +12,7 @@ public class NoxPropertyGridTheme : Styles
     static NoxPropertyGridTheme()
     {
         CellEditFactoryService.Default.AddFactory(new TableCellEditFactory());
+        PropertyGridLayout.Register();
 
         // The grid declares styles of its own, which win over the application's. Ours go after them.
         Control.LoadedEvent.AddClassHandler<PropertyGridControl>(static (grid, _) =>
