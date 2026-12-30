@@ -12,13 +12,13 @@
                     <StackPanel>
                         <ItemsPresenter Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" />
                         <StackPanel Orientation="Horizontal" Margin="{DynamicResource NoxListRowPadding}" Spacing="{DynamicResource NoxSpace2}">
-                            <Button Classes="quiet" Command="{TemplateBinding AddConditionCommand}">
+                            <Button Classes="quiet" Command="{TemplateBinding AddConditionCommand}" IsVisible="{TemplateBinding AddConditionCommand, Converter={x:Static ObjectConverters.IsNotNull}}">
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource NoxIconSpacing}">
                                     <nox:Icon Data="{DynamicResource NoxIconAdd}" />
                                     <TextBlock Text="{TemplateBinding AddConditionText}" />
                                 </StackPanel>
                             </Button>
-                            <Button Classes="quiet" Command="{TemplateBinding AddEffectCommand}">
+                            <Button Classes="quiet" Command="{TemplateBinding AddEffectCommand}" IsVisible="{TemplateBinding AddEffectCommand, Converter={x:Static ObjectConverters.IsNotNull}}">
                                 <StackPanel Orientation="Horizontal" Spacing="{DynamicResource NoxIconSpacing}">
                                     <nox:Icon Data="{DynamicResource NoxIconAdd}" />
                                     <TextBlock Text="{TemplateBinding AddEffectText}" />
@@ -29,6 +29,10 @@
                 </Border>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^:nested">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="1,0,0,0" />
+        </Style>
     </ControlTheme>
 
     <ControlTheme x:Key="{x:Type nox:RuleRow}" TargetType="nox:RuleRow">
@@ -53,7 +57,7 @@
                                    FontWeight="Bold"
                                    Foreground="{DynamicResource NoxTextMutedBrush}"
                                    Text="{TemplateBinding Keyword}" />
-                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <StackPanel Name="actions" DockPanel.Dock="Right" Orientation="Horizontal">
                             <nox:RuleActionButton Classes="icon"
                                                   Action="up"
                                                   AutomationProperties.Name="{Binding $parent[nox:RuleBuilder].MoveUpText}"
@@ -81,6 +85,14 @@
                 </Border>
             </ControlTemplate>
         </Setter>
+        <!-- A group is tall: its keyword and actions stay on its first line. -->
+        <Style Selector="^:group /template/ TextBlock#PART_Grip">
+            <Setter Property="VerticalAlignment" Value="Top" />
+            <Setter Property="Padding" Value="0,5,0,0" />
+        </Style>
+        <Style Selector="^:group /template/ StackPanel#actions">
+            <Setter Property="VerticalAlignment" Value="Top" />
+        </Style>
         <Style Selector="^:invalid /template/ Border#row">
             <Setter Property="BorderBrush" Value="{DynamicResource NoxErrorFillBrush}" />
         </Style>

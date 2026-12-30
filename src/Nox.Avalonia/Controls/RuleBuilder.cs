@@ -2,6 +2,7 @@ using System.Windows.Input;
 using Avalonia.Controls;
 using Avalonia.Controls.Metadata;
 using Avalonia.Controls.Primitives;
+using Avalonia.Data;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 
@@ -18,7 +19,7 @@ public enum RuleKind
 public sealed record RuleMove(object Rule, int Offset);
 
 /// <summary>One condition or effect: a keyword, its slots (the content) and row actions.</summary>
-[PseudoClasses(":invalid", ":insert-before", ":insert-after")]
+[PseudoClasses(":invalid", ":insert-before", ":insert-after", ":group")]
 public partial class RuleRow : ContentControl
 {
     [GeneratedStyledProperty]
@@ -46,6 +47,8 @@ public partial class RuleRow : ContentControl
 
     private RuleBuilder? FindLogicalRuleBuilder() => ItemsControl.ItemsControlFromItemContainer(this) as RuleBuilder;
 
+    internal void SetGroup(bool group) => PseudoClasses.Set(":group", group);
+
     internal void Mark(bool before, bool after)
     {
         PseudoClasses.Set(":insert-before", before);
@@ -55,8 +58,10 @@ public partial class RuleRow : ContentControl
 
 /// <summary>
 /// An ordered list of conditions and effects. It edits nothing itself: every change is a command. Rows are
-/// dragged by their keyword; Alt+Up, Alt+Down and Delete work from any slot.
+/// dragged by their keyword; Alt+Up, Alt+Down and Delete work from any slot. A builder inside a row of
+/// another makes a group, such as "any of these": it takes the labels it does not set from the outer one.
 /// </summary>
+[PseudoClasses(":nested")]
 public partial class RuleBuilder : ItemsControl
 {
     [GeneratedStyledProperty]
@@ -98,6 +103,51 @@ public partial class RuleBuilder : ItemsControl
 
     private RuleRow? _dragged;
     private int _target = -1;
+    private RuleRow? _host;
+    private IDisposable[] _inherited = [];
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+        _host = this.FindAncestorOfType<RuleRow>();
+        PseudoClasses.Set(":nested", _host is not null);
+        _host?.SetGroup(true);
+        if (_host?.FindAncestorOfType<RuleBuilder>() is { } outer)
+        {
+            StyledProperty<string?>[] labels =
+            [
+                WhenTextProperty, IfTextProperty, ThenTextProperty, AddConditionTextProperty, AddEffectTextProperty,
+                RemoveTextProperty, MoveUpTextProperty, MoveDownTextProperty,
+            ];
+            // Below the local value, so that what this builder sets wins.
+            _inherited = [.. labels.Select(label => Bind(label, outer.GetObservable(label), BindingPriority.Template))];
+        }
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+        _host?.SetGroup(false);
+        _host = null;
+        foreach (var binding in _inherited)
+        {
+            binding.Dispose();
+        }
+
+        _inherited = [];
+    }
+
+    protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
+    {
+        base.OnPropertyChanged(change);
+        if (change.Property == WhenTextProperty || change.Property == IfTextProperty || change.Property == ThenTextProperty)
+        {
+            foreach (var row in GetRealizedContainers().OfType<RuleRow>())
+            {
+                UpdateKeyword(row);
+            }
+        }
+    }
 
     /// <summary>Moves or removes the rule of a row.</summary>
     internal void Act(RuleRow row, string action)
@@ -136,7 +186,10 @@ public partial class RuleBuilder : ItemsControl
     protected override void OnKeyDown(KeyEventArgs e)
     {
         base.OnKeyDown(e);
-        if (e.Handled || (e.Source as Visual)?.FindAncestorOfType<RuleRow>(includeSelf: true) is not { } row)
+        // Keys from the rows of a group inside are that group's.
+        if (e.Handled
+            || (e.Source as Visual)?.FindAncestorOfType<RuleBuilder>(includeSelf: true) != this
+            || (e.Source as Visual)?.FindAncestorOfType<RuleRow>(includeSelf: true) is not { } row)
         {
             return;
         }
@@ -160,10 +213,13 @@ public partial class RuleBuilder : ItemsControl
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        if (e.Source is Control { Name: "PART_Grip" } grip && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
+        if (!e.Handled
+            && e.Source is Control { Name: "PART_Grip" } grip
+            && e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
         {
             _dragged = grip.FindAncestorOfType<RuleRow>();
             e.Pointer.Capture(this);
+            e.Handled = true;
         }
     }
 
