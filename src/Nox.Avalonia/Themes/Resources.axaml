@@ -37,6 +37,7 @@
         <MergeResourceInclude Source="Controls/RepeatButton.axaml" />
         <MergeResourceInclude Source="Controls/ResourcePicker.axaml" />
         <MergeResourceInclude Source="Controls/RuleBuilder.axaml" />
+        <MergeResourceInclude Source="Controls/SearchMenu.axaml" />
         <MergeResourceInclude Source="Controls/ScrollBar.axaml" />
         <MergeResourceInclude Source="Controls/ScrollViewer.axaml" />
         <MergeResourceInclude Source="Controls/Separator.axaml" />

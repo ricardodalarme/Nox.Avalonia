@@ -11,6 +11,14 @@
         <Setter Property="LineHeight" Value="{DynamicResource NoxLineHeightHeading}" />
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
+    <Style Selector="nox|SearchMenu TextBlock.group">
+        <Setter Property="Margin" Value="4,6,0,2" />
+    </Style>
+    <Style Selector="nox|SearchMenu Button.row">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Left" />
+        <Setter Property="Padding" Value="{DynamicResource NoxListRowPadding}" />
+    </Style>
     <Style Selector="TextBlock.body">
         <Setter Property="FontSize" Value="{DynamicResource NoxFontSizeBody}" />
         <Setter Property="LineHeight" Value="{DynamicResource NoxLineHeightBody}" />

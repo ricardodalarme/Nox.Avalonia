@@ -127,7 +127,7 @@ public partial class GroupedList : TemplatedControl
     private void OnItemsChanged(object? sender, NotifyCollectionChangedEventArgs e) => Rebuild();
 
     // Reads a selector on one item through a throwaway control, so compiled bindings work too.
-    private static string Read(BindingBase? selector, object item)
+    internal static string Read(BindingBase? selector, object item)
     {
         if (selector is null)
         {
