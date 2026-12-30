@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <Description>Color field and Nox theme for Avalonia.Controls.ColorPicker.</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+        <PackageReference Include="Avalonia.Controls.ColorPicker" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Nox.Avalonia\Nox.Avalonia.csproj" />
+    </ItemGroup>
+</Project>

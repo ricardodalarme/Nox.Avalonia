@@ -1,0 +1,91 @@
+﻿<Styles x:Class="Nox.Avalonia.ColorPicker.NoxColorPickerTheme"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:nox="using:Nox.Avalonia.ColorPicker">
+
+    <Styles.Resources>
+        <ResourceDictionary>
+            <!-- read by the templates of the color controls -->
+            <x:Double x:Key="ColorViewTabStripHeight">32</x:Double>
+            <x:Double x:Key="ColorSliderSize">16</x:Double>
+            <x:Double x:Key="ColorSliderTrackSize">16</x:Double>
+            <CornerRadius x:Key="ColorSliderCornerRadius">2</CornerRadius>
+            <CornerRadius x:Key="ColorSliderTrackCornerRadius">2</CornerRadius>
+            <CornerRadius x:Key="ColorViewTabBackgroundCornerRadius">0</CornerRadius>
+
+            <x:Double x:Key="NoxColorSwatchSize">20</x:Double>
+            <!-- the template of the color view has this width fixed -->
+            <x:Double x:Key="NoxColorViewWidth">350</x:Double>
+
+            <ControlTheme x:Key="{x:Type nox:ColorField}" TargetType="nox:ColorField">
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <DockPanel>
+                            <Button Name="PART_Swatch"
+                                    DockPanel.Dock="Left"
+                                    Classes="icon"
+                                    VerticalAlignment="Center"
+                                    Margin="{DynamicResource NoxColumnGapRight}"
+                                    AutomationProperties.Name="{TemplateBinding PickText}"
+                                    ToolTip.Tip="{TemplateBinding PickText}">
+                                <Border Name="swatch"
+                                        Width="{DynamicResource NoxColorSwatchSize}"
+                                        Height="{DynamicResource NoxColorSwatchSize}"
+                                        BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                        BorderThickness="{DynamicResource NoxBorderThickness}"
+                                        Background="{DynamicResource NoxFieldBrush}">
+                                    <Panel>
+                                        <Border Name="checker" IsVisible="{TemplateBinding Color, Converter={x:Static ObjectConverters.IsNotNull}}" Background="{DynamicResource ColorControlCheckeredBackgroundBrush}" />
+                                        <Border>
+                                            <Border.Background>
+                                                <SolidColorBrush Color="{Binding Color, RelativeSource={RelativeSource TemplatedParent}, TargetNullValue=Transparent}" />
+                                            </Border.Background>
+                                        </Border>
+                                    </Panel>
+                                </Border>
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedLeft">
+                                        <StackPanel Width="{DynamicResource NoxColorViewWidth}" Spacing="4">
+                                            <ColorView Name="PART_View"
+                                                       IsAccentColorsVisible="False"
+                                                       IsColorPaletteVisible="False"
+                                                       IsColorPreviewVisible="False"
+                                                       IsHexInputVisible="False"
+                                                       IsAlphaEnabled="{TemplateBinding IsAlphaEnabled}"
+                                                       IsAlphaVisible="{TemplateBinding IsAlphaEnabled}" />
+                                            <ItemsControl Name="PART_Swatches" ItemsSource="{TemplateBinding Swatches}">
+                                                <ItemsControl.ItemsPanel>
+                                                    <ItemsPanelTemplate>
+                                                        <WrapPanel />
+                                                    </ItemsPanelTemplate>
+                                                </ItemsControl.ItemsPanel>
+                                                <ItemsControl.ItemTemplate>
+                                                    <DataTemplate DataType="Color">
+                                                        <Button Classes="icon">
+                                                            <Border Width="{DynamicResource NoxColorSwatchSize}"
+                                                                    Height="{DynamicResource NoxColorSwatchSize}"
+                                                                    BorderBrush="{DynamicResource NoxBorderStrongBrush}"
+                                                                    BorderThickness="{DynamicResource NoxBorderThickness}">
+                                                                <Border.Background>
+                                                                    <SolidColorBrush Color="{Binding}" />
+                                                                </Border.Background>
+                                                            </Border>
+                                                        </Button>
+                                                    </DataTemplate>
+                                                </ItemsControl.ItemTemplate>
+                                            </ItemsControl>
+                                        </StackPanel>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+                            <TextBox Name="PART_Text" VerticalAlignment="Center" PlaceholderText="{TemplateBinding PlaceholderText}" />
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter>
+            </ControlTheme>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- the fallback theme's templates, which take their brushes from the Nox ones -->
+    <StyleInclude Source="avares://Avalonia.Controls.ColorPicker/Themes/Simple/Simple.xaml" />
+</Styles>

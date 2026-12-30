@@ -11,6 +11,7 @@
         <File Path="LICENSE" />
     </Folder>
     <Project Path="src/Nox.Avalonia/Nox.Avalonia.csproj" />
+    <Project Path="src/Nox.Avalonia.ColorPicker/Nox.Avalonia.ColorPicker.csproj" />
     <Project Path="src/Nox.Avalonia.DataGrid/Nox.Avalonia.DataGrid.csproj" />
     <Project Path="src/Nox.Avalonia.Dock/Nox.Avalonia.Dock.csproj" />
     <Project Path="src/Nox.Avalonia.Graph/Nox.Avalonia.Graph.csproj" />

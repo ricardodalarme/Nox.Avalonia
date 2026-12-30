@@ -14,6 +14,7 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\src\Nox.Avalonia\Nox.Avalonia.csproj" />
+        <ProjectReference Include="..\..\src\Nox.Avalonia.ColorPicker\Nox.Avalonia.ColorPicker.csproj" />
         <ProjectReference Include="..\..\src\Nox.Avalonia.Graph\Nox.Avalonia.Graph.csproj" />
         <ProjectReference Include="..\..\src\Nox.Avalonia.PropertyGrid\Nox.Avalonia.PropertyGrid.csproj" />
         <ProjectReference Include="..\..\src\Nox.Avalonia.DataGrid\Nox.Avalonia.DataGrid.csproj" />

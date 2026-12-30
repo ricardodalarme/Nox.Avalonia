@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:nox="using:Nox.Avalonia"
              xmlns:demo="using:Nox.Avalonia.Demo"
+             xmlns:cp="using:Nox.Avalonia.ColorPicker"
              x:DataType="demo:Sample">
     <ScrollViewer>
         <WrapPanel Margin="12">
@@ -167,6 +168,19 @@
                 <StackPanel>
                     <TextBlock Classes="heading" Text="Data validation errors" />
                     <TextBox Width="150" HorizontalAlignment="Left" Text="{Binding StackSize, Mode=OneWay}" />
+                </StackPanel>
+            </Border>
+            <Border Classes="card" Width="500">
+                <StackPanel>
+                    <TextBlock Classes="heading" Text="Color" />
+                    <cp:ColorField x:Name="Tint"
+                                   PickText="Pick a color"
+                                   PlaceholderText="#RRGGBB"
+                                   Text="#5B9DD9" />
+                    <cp:ColorField IsAlphaEnabled="True" PickText="Pick a color" Text="#E5645A80" />
+                    <cp:ColorField PickText="Pick a color" PlaceholderText="None" />
+                    <cp:ColorField IsEnabled="False" PickText="Pick a color" Text="#6CB56C" />
+                    <ColorPicker Color="#D9A83C" />
                 </StackPanel>
             </Border>
         </WrapPanel>
