@@ -53,6 +53,14 @@
                             </DockPanel>
                         </ListBoxItem>
                     </ListBox>
+                    <ListBox demo:State.Force="focus-within">
+                        <ListBoxItem IsSelected="True">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Classes="caption" Text="Selected" />
+                                <TextBlock Text="Iron Sword" />
+                            </DockPanel>
+                        </ListBoxItem>
+                    </ListBox>
                 </StackPanel>
             </Border>
             <Border Classes="card" Width="500">
