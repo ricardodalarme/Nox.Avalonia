@@ -38,6 +38,29 @@
                     <nox:FormRow Label="_Stack size" Error="Use a number from 1 to 99.">
                         <NumericUpDown Value="120" Width="150" HorizontalAlignment="Left" />
                     </nox:FormRow>
+                    <nox:FormRow Label="Starts at" Hint="Stored in ticks, 30 to a second.">
+                        <nox:UnitField Value="45"
+                                       Factor="30"
+                                       Unit="s"
+                                       IsWholeValue="True"
+                                       Minimum="0"
+                                       Width="150"
+                                       HorizontalAlignment="Left" />
+                    </nox:FormRow>
+                    <nox:FormRow Label="Effect">
+                        <Button Content="Add" HorizontalAlignment="Left">
+                            <Button.Flyout>
+                                <Flyout Placement="BottomEdgeAlignedLeft">
+                                    <nox:SearchMenu ItemsSource="{Binding Effects}"
+                                                    TextSelector="{Binding Name}"
+                                                    GroupSelector="{Binding Group}"
+                                                    Command="{Binding Nothing}"
+                                                    SearchHint="Search effects"
+                                                    NoMatchesText="No matches" />
+                                </Flyout>
+                            </Button.Flyout>
+                        </Button>
+                    </nox:FormRow>
                     <nox:FormRow Label="Key" IsEnabled="False">
                         <TextBox Text="—" />
                     </nox:FormRow>
@@ -97,7 +120,21 @@
                                 <Setter Property="IsInvalid" Value="{Binding Invalid}" />
                             </Style>
                         </nox:RuleBuilder.Styles>
-                        <nox:RuleBuilder.ItemTemplate>
+                        <nox:RuleBuilder.DataTemplates>
+                            <DataTemplate DataType="demo:RuleSet">
+                                <StackPanel Spacing="4">
+                                    <ComboBox SelectedIndex="1" HorizontalAlignment="Left">
+                                        <ComboBoxItem Content="All of" />
+                                        <ComboBoxItem Content="Any of" />
+                                        <ComboBoxItem Content="None of" />
+                                    </ComboBox>
+                                    <nox:RuleBuilder ItemsSource="{Binding Rules}"
+                                                     IfText=""
+                                                     AddConditionCommand="{Binding Add}"
+                                                     RemoveCommand="{Binding Remove}"
+                                                     MoveCommand="{Binding Move}" />
+                                </StackPanel>
+                            </DataTemplate>
                             <DataTemplate DataType="demo:Rule">
                                 <StackPanel Orientation="Horizontal" Spacing="6">
                                     <ComboBox SelectedIndex="0">
@@ -106,7 +143,7 @@
                                     <TextBox Text="{Binding Value, Mode=OneWay}" Width="80" IsVisible="{Binding Value, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
                                 </StackPanel>
                             </DataTemplate>
-                        </nox:RuleBuilder.ItemTemplate>
+                        </nox:RuleBuilder.DataTemplates>
                     </nox:RuleBuilder>
                 </StackPanel>
             </Border>

@@ -201,7 +201,7 @@ Everything below is in the `https://github.com/ricardodalarme/Nox.Avalonia` XML 
 
 | Kind            | Names |
 | --------------- | ----- |
-| Controls        | `Pane`, `Toolbar`, `PageHeader`, `StatusBar`, `Badge`, `ThumbnailItem`, `GroupedList`, `FormRow`, `ResourcePicker`, `RuleBuilder`, `Dialog`, `ZoomCanvas`, `ModuleLayout`, `EmptyState`, `Banner`, `Icon`, `ColorField` (color picker package) |
+| Controls        | `Pane`, `Toolbar`, `PageHeader`, `StatusBar`, `Badge`, `ThumbnailItem`, `GroupedList`, `FormRow`, `ResourcePicker`, `RuleBuilder`, `UnitField`, `SearchMenu`, `Dialog`, `ZoomCanvas`, `ModuleLayout`, `EmptyState`, `Banner`, `Icon`, `ColorField` (color picker package) |
 | Button classes  | `primary`, `destructive`, `quiet`, `icon` |
 | List classes    | `flush`, `segmented`, `assets` |
 | Text classes    | `title`, `heading`, `body`, `label`, `caption`, `mono` |
@@ -213,6 +213,20 @@ No control has built-in wording: every label is a property. Keyboard: Ctrl+Tab c
 Switch between dark and light at run time with `NoxThemeManager.Instance.SetTheme(NoxThemeMode.Light)`.
 
 The gallery in `demo/Nox.Avalonia.Demo` shows every control in every state. `dotnet run --project demo/Nox.Avalonia.Demo -- --screenshots <folder>` renders all its pages without a display.
+
+Three of them in short:
+
+```xml
+<!-- Stored in ticks, shown in seconds: Value, Minimum and Maximum stay in ticks. -->
+<nox:UnitField Value="{Binding Ticks}" Factor="30" Unit="s" IsWholeValue="True" />
+
+<!-- The content of an "Add" button's flyout: grouped, searchable, closes on a pick. -->
+<nox:SearchMenu ItemsSource="{Binding Effects}" TextSelector="{Binding Name}" GroupSelector="{Binding Group}"
+                Command="{Binding Add}" SearchHint="Search effects" />
+```
+
+A `RuleBuilder` inside a row's template makes a group, such as "any of these". It has its own items and
+commands, and takes the labels it does not set from the outer one.
 
 ### Contributors
 

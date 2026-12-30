@@ -11,6 +11,26 @@ public record Kind(string Name, string Group);
 
 public record Rule(RuleKind Kind, string Slot, string Value, bool Invalid = false);
 
+/// <summary>A group of conditions, edited by a builder inside its row.</summary>
+public sealed record RuleSet() : Rule(RuleKind.Condition, "", "")
+{
+    public ObservableCollection<Rule> Rules { get; } =
+        [new(RuleKind.Condition, "Level", "5"), new(RuleKind.Condition, "Class", "Mage")];
+
+    public ICommand Add => new Command(_ => Rules.Add(new Rule(RuleKind.Condition, "HP", "10")));
+
+    public ICommand Remove => new Command(rule => Rules.Remove((Rule)rule!));
+
+    public ICommand Move => new Command(parameter =>
+    {
+        var move = (RuleMove)parameter!;
+        var from = Rules.IndexOf((Rule)move.Rule);
+        Rules.Move(from, Math.Clamp(from + move.Offset, 0, Rules.Count - 1));
+    });
+}
+
+public sealed record Choice(string Group, string Name);
+
 public record Node(string Name, IReadOnlyList<Node> Children);
 
 public sealed class Command(Action<object?> run) : ICommand
@@ -58,7 +78,13 @@ public sealed class Sample : INotifyDataErrorInfo
         [new("World", [new("Briarwood Village", [new("Inn", [])]), new("North Road", [])]), new("Dungeons", [new("Crypt", [])])];
 
     public ObservableCollection<Rule> Rules { get; } =
-        [new(RuleKind.When, "Item is used", ""), new(RuleKind.Condition, "HP", "is below"), new(RuleKind.Effect, "Restore HP", "60")];
+        [new(RuleKind.When, "Item is used", ""), new(RuleKind.Condition, "HP", "is below"), new RuleSet(), new(RuleKind.Effect, "Restore HP", "60")];
+
+    public IReadOnlyList<Choice> Effects { get; } =
+    [
+        new("Vitals", "Damage"), new("Vitals", "Heal"), new("Vitals", "Drain"), new("Inventory", "Give item"),
+        new("Inventory", "Take item"), new("Movement", "Warp"), new("Movement", "Dash"), new("World", "Play visual"),
+    ];
 
     public ICommand Nothing { get; } = new Command(_ => { });
 

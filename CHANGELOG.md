@@ -10,6 +10,10 @@
 
 - `Nox.Avalonia.Timeline`: a `TimelineView` with tracks and clips, zoom, scrubbing, a transport bar,
   and editing by pointer and keyboard.
+- `UnitField`: a number with its unit, shown in another scale than stored.
+- `SearchMenu`: a grouped, searchable list for the flyout of an "Add" button.
+- `RuleBuilder` can be nested in a row to make groups of rules. An add button with no command is hidden.
+- `NumericUpDown` shows `InnerLeftContent` and `InnerRightContent`.
 - Graph: badges on boxes and answers (`Tags`), bodies that grow with their text (`IsTextHeightAuto`),
   and editing text on the box by double-click or F2 (`CanEditText`, `TextEdited`).
 
