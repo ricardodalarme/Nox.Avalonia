@@ -37,5 +37,8 @@
                 </DataValidationErrors>
             </ControlTemplate>
         </Setter>
+        <Style Selector="^:error /template/ TextBox#PART_TextBox">
+            <Setter Property="BorderBrush" Value="{DynamicResource NoxErrorFillBrush}" />
+        </Style>
     </ControlTheme>
 </ResourceDictionary>

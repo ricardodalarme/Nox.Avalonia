@@ -20,7 +20,8 @@
         <Setter Property="Template">
             <ControlTemplate>
                 <DataValidationErrors>
-                    <Panel>
+                    <!-- the minimum is the box\'s: a message below must not squeeze it -->
+                    <Panel MinHeight="{TemplateBinding MinHeight}">
                         <Border Name="border"
                                 Background="{TemplateBinding Background}"
                                 BorderBrush="{TemplateBinding BorderBrush}"
