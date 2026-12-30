@@ -51,17 +51,21 @@
                                         </ItemsPanelTemplate>
                                     </ItemsControl.ItemsPanel>
                                 </ItemsControl>
-                                <ToggleButton Name="PART_HeaderToggle"
-                                              Theme="{StaticResource NoxPaneHeader}"
-                                              HorizontalAlignment="Stretch"
-                                              FontWeight="SemiBold"
-                                              Focusable="False"
-                                              IsHitTestVisible="False"
-                                              Classes.collapsible="{TemplateBinding IsCollapsible}"
-                                              Content="{TemplateBinding Header}"
-                                              ContentTemplate="{TemplateBinding HeaderTemplate}"
-                                              IsChecked="{TemplateBinding IsExpanded,
-                                                                          Mode=TwoWay}" />
+                                <!-- plain content, so a header that does not collapse is not a button -->
+                                <ContentControl Name="PART_Header"
+                                                FontWeight="SemiBold"
+                                                VerticalContentAlignment="Center"
+                                                Content="{TemplateBinding Header}"
+                                                ContentTemplate="{TemplateBinding HeaderTemplate}">
+                                    <ContentControl.Template>
+                                        <ControlTemplate>
+                                            <ContentPresenter Name="PART_ContentPresenter"
+                                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                              Content="{TemplateBinding Content}"
+                                                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+                                        </ControlTemplate>
+                                    </ContentControl.Template>
+                                </ContentControl>
                             </DockPanel>
                         </Border>
                         <ContentPresenter Name="PART_ContentPresenter"
@@ -77,9 +81,19 @@
         <Style Selector="^.form">
             <Setter Property="Padding" Value="{DynamicResource NoxFormPadding}" />
         </Style>
-        <Style Selector="^:collapsible /template/ ToggleButton#PART_HeaderToggle">
-            <Setter Property="Focusable" Value="True" />
-            <Setter Property="IsHitTestVisible" Value="True" />
+        <Style Selector="^:collapsible /template/ ContentControl#PART_Header">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <ToggleButton Name="PART_HeaderToggle"
+                                  Classes="collapsible"
+                                  Theme="{StaticResource NoxPaneHeader}"
+                                  HorizontalAlignment="Stretch"
+                                  AutomationProperties.Name="{Binding $parent[nox:Pane].Header}"
+                                  Content="{TemplateBinding Content}"
+                                  ContentTemplate="{TemplateBinding ContentTemplate}"
+                                  IsChecked="{Binding $parent[nox:Pane].IsExpanded, Mode=TwoWay}" />
+                </ControlTemplate>
+            </Setter>
         </Style>
         <Style Selector="^:collapsible /template/ Border#header:pointerover">
             <Setter Property="Background" Value="{DynamicResource NoxHoverBrush}" />

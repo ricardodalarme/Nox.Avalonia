@@ -1,5 +1,11 @@
 # Changelog
 
+## Next
+
+### Fixed
+
+- The header of a `Pane` that does not collapse is no longer a button.
+
 ## 2.0.0
 
 A rebuild on a new design system. Nothing from 1.x is kept compatible.
