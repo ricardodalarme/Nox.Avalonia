@@ -5,6 +5,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
+using Avalonia.LogicalTree;
 using Avalonia.VisualTree;
 
 namespace Nox.Avalonia;
@@ -91,6 +92,13 @@ public partial class Toolbar : ItemsControl
         e.Handled = true;
     }
 
+    // A command is usually an icon next to a text, so the name may be inside the content.
+    private static string? Label(Button button) =>
+        AutomationProperties.GetName(button)
+        ?? ToolTip.GetTip(button) as string
+        ?? button.Content as string
+        ?? (button.Content as ILogical)?.GetSelfAndLogicalDescendants().OfType<TextBlock>().FirstOrDefault()?.Text;
+
     private void OnOverflow(object? sender, RoutedEventArgs e)
     {
         if (Panel is not { } panel || _overflow is null)
@@ -103,7 +111,7 @@ public partial class Toolbar : ItemsControl
         {
             var item = new MenuItem
             {
-                Header = AutomationProperties.GetName(button) ?? ToolTip.GetTip(button) as string ?? button.Content as string,
+                Header = Label(button),
                 IsEnabled = button.IsEffectivelyEnabled,
                 IsChecked = button is ToggleButton { IsChecked: true },
             };
