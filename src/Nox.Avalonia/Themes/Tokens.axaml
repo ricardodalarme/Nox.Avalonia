@@ -235,6 +235,8 @@
     <Thickness x:Key="NoxThumbMargin">2</Thickness>
     <Thickness x:Key="NoxListRowPadding">8,0</Thickness>
     <Thickness x:Key="NoxSegmentOverlap">0,0,-1,0</Thickness>
+    <!-- what the last segment's overlap takes back, so its border is not clipped -->
+    <Thickness x:Key="NoxSegmentEndRoom">0,0,1,0</Thickness>
     <Thickness x:Key="NoxFocusOffset">-2</Thickness>
     <Thickness x:Key="NoxColumnGapRight">0,0,8,0</Thickness>
     <CornerRadius x:Key="NoxCornerRadius">0</CornerRadius>

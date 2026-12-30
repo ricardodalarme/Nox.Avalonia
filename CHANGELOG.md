@@ -1,5 +1,11 @@
 # Changelog
 
+## Next
+
+### Fixed
+
+- The last option of a segmented list keeps its right border.
+
 ## 2.1.0
 
 ### Added
