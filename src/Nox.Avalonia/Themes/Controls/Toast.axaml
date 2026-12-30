@@ -22,7 +22,20 @@
                                   Size="14"
                                   Margin="{DynamicResource NoxColumnGapRight}"
                                   Data="{DynamicResource NoxIconCheck}" />
-                        <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        <ContentPresenter Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}">
+                            <ContentPresenter.DataTemplates>
+                                <!-- what WindowNotificationManager.Show(Notification) puts in the card -->
+                                <DataTemplate DataType="INotification">
+                                    <StackPanel>
+                                        <TextBlock FontWeight="SemiBold"
+                                                   TextWrapping="Wrap"
+                                                   Text="{Binding Title}"
+                                                   IsVisible="{Binding Title, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                        <TextBlock TextWrapping="Wrap" Text="{Binding Message}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ContentPresenter.DataTemplates>
+                        </ContentPresenter>
                     </DockPanel>
                 </Border>
             </ControlTemplate>
