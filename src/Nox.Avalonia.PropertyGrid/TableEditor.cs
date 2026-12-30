@@ -97,7 +97,7 @@ public class TableEditor : ContentControl
         foreach (var column in _columns)
         {
             // Proportions, so the rows line up: text gets the most room.
-            var share = column.PropertyType == typeof(string) ? 3 : column.PropertyType.IsEnum ? 3 : 1.5;
+            var share = column.PropertyType == typeof(string) ? 4.5 : column.PropertyType.IsEnum ? 4 : 2.5;
             row.ColumnDefinitions.Add(new ColumnDefinition(share, GridUnitType.Star));
         }
 
