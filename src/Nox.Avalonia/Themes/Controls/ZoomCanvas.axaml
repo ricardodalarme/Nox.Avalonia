@@ -38,7 +38,7 @@
                             </DockPanel>
                         </Border>
                         <Panel Name="PART_Well" ClipToBounds="True" Background="{TemplateBinding Background}">
-                            <nox:ZoomGrid Name="PART_Grid" IsVisible="{TemplateBinding ShowGrid}" Stroke="{DynamicResource NoxHoverBrush}" />
+                            <nox:ZoomGrid Name="PART_Grid" IsVisible="{TemplateBinding ShowGrid}" Stroke="{DynamicResource NoxBorderSubtleBrush}" />
                             <!-- a canvas, so the content takes its own size -->
                             <Canvas>
                                 <Panel Name="PART_World" RenderTransformOrigin="0,0">
