@@ -30,7 +30,7 @@
     <PackageVersion Include="Dock.Avalonia.Themes.Simple" Version="$(DockVersion)" />
 
     <!-- PropertyGrid dependencies -->
-    <PackageVersion Include="bodong.Avalonia.PropertyGrid" Version="12.2.1" />
-    <PackageVersion Include="bodong.PropertyModels" Version="12.0.0" />
+    <PackageVersion Include="bodong.Avalonia.PropertyGrid" Version="12.2.2.1" />
+    <PackageVersion Include="bodong.PropertyModels" Version="12.0.2" />
   </ItemGroup>
 </Project>
